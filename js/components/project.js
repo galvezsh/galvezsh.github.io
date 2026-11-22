@@ -1,44 +1,30 @@
-/**
- * Creates a projects section with the specified title, icon, and projects.
- * 
- * @param {string} title - The title of the projects section.
- * @param {string} icon - The icon of the projects section.
- * @param {Array} projects - The projects array.
- * @returns {string} - The projects HTML in string format.
- */
-export default function createProjects( title, icon, projects ) {
-    return `
-        <h2><i class="fa-solid fa-${icon}"></i>${title}</h2>
-        ${projects.map( project => createProjectItem( project ) ).join("")}
-    `;
-}
+'use strict';
+
+import { h, paragraphs } from '../core/dom.js';
+import icon from './icon.js';
+import { heading, pill, pills } from './ui.js';
 
 /**
- * Creates a project item with the specified project.
- * 
- * @param {object} project - The project object.
- * @returns {string} - The project item HTML in string format.
+ * The projects: name and date, description, technologies, pictures and links.
+ *
+ * @param {object} options
+ * @param {string} options.title The heading.
+ * @param {string} options.icon The heading's icon.
+ * @param {Array<{name: string, date: string, content: string|Array, techs: Array, images: Array, links: Array}>} options.projects
+ *   The projects, newest first.
+ * @returns {HTMLElement[]} The heading and the projects.
  */
-function createProjectItem( project ) {
-    return `
-        <div class="container-medium project">
-            <div class="header">
-                <h3>${project.name}</h3>
-                <h4>${project.date}</h4>
-            </div>
-            <p class="m0">${project.content}</p>
-
-            <div class="list-links stack">
-                ${project.techs.map( tech => `<span class="list-item"><i class="${tech.icon}"></i> ${tech.label}</span>` ).join("")}
-            </div>
-
-            <div class="images">
-                ${project.images.map( img => `<img class="${img.class}" src="../../resources/images/${img.src}">` ).join("")}
-            </div>
-
-            <div class="list-links">
-                ${project.links.map( link => `<a href="${link.href}" class="list-item" target="_blank"><i class="fa-brands fa-${link.icon}"></i>${link.text}</a>` ).join("")}
-            </div>
-        </div>
-    `;
+export default function projects({ title, icon: iconName, projects: items }) {
+    return [
+        heading(iconName, title),
+        items.map(project => h('div', { class: 'container-medium project reveal' },
+            h('div', { class: 'project__header' }, h('h3', null, project.name), h('h4', null, project.date)),
+            paragraphs(project.content, { className: 'm0' }),
+            h('div', { class: 'list-links stack' }, project.techs.map(tech =>
+                h('span', { class: 'list-item' }, icon(tech.icon), h('span', null, tech.label)))),
+            h('div', { class: ['images', `images--${project.images[0]?.kind ?? 'full'}`] }, project.images.map(image =>
+                h('a', { href: image.src, target: '_blank', rel: 'noopener', class: 'images__link' },
+                    h('img', { class: image.kind, src: image.src, alt: image.alt ?? '', loading: 'lazy' })))),
+            pills(project.links.map(link => pill(link)))))
+    ];
 }

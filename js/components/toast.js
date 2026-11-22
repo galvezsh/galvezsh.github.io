@@ -1,80 +1,71 @@
 'use strict';
 
-export default class Toast {
+import { h } from '../core/dom.js';
+import icon from './icon.js';
+
+/** The toast levels: their icon and the text of their header (`common.<level>`). */
+const LEVELS = ['info', 'warning', 'error'];
+
+/** Toasts on screen at most; a new one beyond that sends the oldest away. */
+const MAX_VISIBLE = 4;
+
+/**
+ * Creates the toast area (once per page, outside the rendered page so it survives a new render)
+ * and returns the function that shows a toast in it.
+ *
+ * Toasts stack like notifications: a new one appears at the bottom and the ones before it slide up.
+ * Each one leaves on its own after its time, or when it is clicked.
+ *
+ * @param {(key: string) => string} t Translates a text key (for the headers and the close button).
+ * @returns {(level: 'info'|'warning'|'error', message: string, seconds?: number) => void} Shows a toast.
+ */
+export function createToaster(t) {
+    const region = h('div', { class: 'toasts', role: 'status', 'aria-live': 'polite' });
+    document.body.append(region);
 
     /**
-     * Initializes the toast component and builds its structure. This one is special because it is not added to the DOM
-     * in the HTML file, but it is added here. This is for ensuring that the void is always present in the page, so the 
-     * developer can use it without worrying about the DOM structure.
-     * 
-     * @param {object} strings An object containing localized string labels for toast headers and messages.
+     * Moves the toasts already on screen smoothly to their new place (FLIP: remember where they
+     * were, change the layout, then animate from the old place to the new one).
+     *
+     * @param {() => void} change The layout change (a toast added or removed).
      */
-    constructor( strings ) {
-        this.strings = strings;
-
-        this.mainBody = document.querySelector( "body" );
-        this.toast = document.createElement( "div" );
-        this.toast.classList.add( "toast", "animation-fadeInUp" );
-        this.toast.innerHTML = `<div class="header"></div><div class="body"></div>`;
-
-        this.mainBody.prepend( this.toast );
-        
-        this.header = document.querySelector( "div.toast div.header" );
-        this.body = document.querySelector( "div.toast div.body" );
-        
-        this.finishedToast = true;
-    }
-
-    /**
-     * Displays a toast with a contextual message, style level, and automatic timeout.
-     * 
-     * @param {number} level The severity level of the toast (0 = info, 1 = warning, 2 = error).
-     * @param {string} newContext The message to display in the toast body.
-     * @param {number} timeout The duration the toast remains visible (in seconds).
-     */
-    showToast( level, newContext, timeout ) {
-        let headerStyle = "";
-
-        if ( this.finishedToast === true ) {
-            this.finishedToast = false;
-
-            // Set header style and label based on level
-            if ( level === 0 ) {
-                headerStyle = "bg-info";
-                this.header.textContent = this.strings.info;
-
-            } else if ( level === 1 ) {
-                headerStyle = "bg-warning";
-                this.header.textContent = this.strings.warning;
-
-            } else {
-                headerStyle = "bg-error";
-                this.header.textContent = this.strings.error;
-            }
-
-            this.header.classList.add( headerStyle );
-            this.body.textContent = newContext;
-            this.toast.style.display = "block";
-
-            // Auto-hide after timeout
-            setTimeout( () => this.hideToast(), timeout * 1000 );
-
-        } else {
-            console.log( this.strings.info + ": " + this.strings.blockedToast );
+    const animateLayout = change => {
+        const toasts = [...region.children];
+        const before = new Map(toasts.map(toast => [toast, toast.getBoundingClientRect().top]));
+        change();
+        for (const toast of toasts) {
+            if (!toast.isConnected) continue;
+            const shift = before.get(toast) - toast.getBoundingClientRect().top;
+            if (!shift) continue;
+            toast.animate([{ transform: `translateY(${shift}px)` }, { transform: 'none' }], { duration: 250, easing: 'ease-out' });
         }
-    }
+    };
 
     /**
-     * Initiates the hiding of the toast using a fade-out animation.
-     * When the animation ends, the lambda listener removes the animation class and sets the display to "none".
-     * The { once: true } option ensures the listener is removed after the first animation end event.
+     * Takes a toast away: it fades out, then the rest close the gap.
+     *
+     * @param {HTMLElement} toast The toast.
      */
-    hideToast() {
-        this.toast.classList.add( "animation-fadeOutDown" );
-        this.toast.addEventListener("animationend", () => {
-            this.toast.classList.remove("animation-fadeOutDown");
-            this.toast.style.display = "none";
-            this.finishedToast = true;
-        }, { once: true });
-    }
+    const dismiss = toast => {
+        if (toast.dataset.leaving) return;
+        toast.dataset.leaving = 'true';
+        toast.classList.add('toast--leaving');
+        toast.addEventListener('animationend', () => animateLayout(() => toast.remove()), { once: true });
+    };
+
+    return (level, message, seconds = 5) => {
+        const kind = LEVELS.includes(level) ? level : 'info';
+        const toast = h('div', { class: ['toast', `toast--${kind}`], role: kind === 'error' ? 'alert' : null },
+            h('div', { class: 'toast__header' },
+                icon(kind),
+                h('span', null, t(`common.${kind}`)),
+                h('button', { class: 'toast__close', type: 'button', 'aria-label': t('common.close'), onClick: () => dismiss(toast) }, icon('close'))),
+            h('div', { class: 'toast__body' }, message));
+
+        const visible = [...region.children].filter(item => !item.dataset.leaving);
+        if (visible.length >= MAX_VISIBLE) dismiss(visible[0]);
+
+        animateLayout(() => region.append(toast));
+        setTimeout(() => dismiss(toast), seconds * 1000);
+    };
 }

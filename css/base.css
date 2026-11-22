@@ -1,0 +1,276 @@
+/* Onest (SIL Open Font License 1.1, assets/fonts/OFL.txt), self-hosted: nothing comes from Google */
+@font-face {
+    font-family: "Onest";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/assets/fonts/onest-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Onest";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/assets/fonts/onest-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/***********/
+/* GENERIC */
+/***********/
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+    font-family: "Onest", system-ui, sans-serif;
+    font-size: 18px;
+    scroll-behavior: smooth;
+    background-color: #0a0a0a;
+}
+:root[data-scheme="light"] { background-color: #f9f9f9; }
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color-primary);
+    margin: auto;
+    min-height: 100vh;
+    transition: opacity 300ms ease-out;
+}
+
+/* Hidden until the engine has rendered (no flash of the other mode); shown anyway after 3 s */
+html:not([data-ready]) body { opacity: 0; animation: show-anyway 0s 3s forwards; }
+@keyframes show-anyway { to { opacity: 1; } }
+
+main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    justify-content: flex-start;
+    margin: 0 auto;
+    max-width: 1000px;
+    transition: var(--ease);
+}
+
+#content { display: flex; flex-direction: column; flex: 1; }
+#content:focus { outline: none; }
+
+h1, h2 {
+    color: var(--title-color);
+    margin-top: 0;
+    transition: var(--ease);
+}
+
+h3 {
+    color: var(--text-color-secondary);
+    margin: 0 0 4px;
+    transition: var(--ease);
+}
+
+h4 {
+    color: var(--text-color-tertiary);
+    margin: 0 0 4px;
+    transition: var(--ease);
+}
+
+p {
+    margin: 16px 0;
+    line-height: 1.2;
+    transition: var(--ease);
+}
+p.mt { margin: 16px 0 0; }
+p.mb { margin: 0 0 16px; }
+p.m0 { margin: 0; }
+p.m0 + p.m0 { margin-top: 16px; }
+
+strong { color: var(--text-color-secondary); }
+
+a {
+    color: var(--text-color-tertiary);
+    text-decoration: none;
+    transition: var(--ease);
+}
+a:hover { color: var(--text-color-secondary); }
+
+code {
+    padding: 0.1em 0.35em;
+    border-radius: 6px;
+    background: var(--onBg-color);
+    font-size: 0.9em;
+}
+
+img { max-width: 100%; }
+img.full { width: 100%; }
+
+ul {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    gap: 20px;
+}
+
+/* Bullet lists inside texts */
+ul.text-list {
+    flex-direction: column;
+    gap: 8px;
+    margin: 16px 0;
+    padding-left: 22px;
+    list-style: disc;
+    line-height: 1.4;
+}
+
+/* Icons (js/components/icon.js), sized like the text around them */
+.icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    flex-shrink: 0;
+}
+
+.heading .icon { margin-right: 12px; }
+
+.yt-video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+.yt-video iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 16px;
+}
+
+/* Accessibility */
+:focus-visible {
+    outline: 2px solid var(--text-color-tertiary);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+.skip-link {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    z-index: 10;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: var(--button-primary);
+    color: var(--title-color);
+}
+.skip-link:focus { top: 12px; }
+
+/***********/
+/* BUTTONS */
+/***********/
+button {
+    font: inherit;
+    font-size: 0.85rem;
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    transition: var(--ease);
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+button.primary,
+button.secondary { color: var(--title-color); }
+
+button.primary {
+    background-color: var(--button-primary);
+    border-color: var(--button-primary);
+}
+
+button.secondary {
+    background-color: var(--button-secondary);
+    border-color: var(--button-secondary);
+}
+
+button.primary:hover:not(:disabled) {
+    background-color: var(--button-primary-hover);
+    border-color: var(--button-primary-hover);
+}
+
+button.secondary:hover:not(:disabled) {
+    background-color: var(--button-secondary-hover);
+    border-color: var(--button-secondary-hover);
+}
+
+button.small {
+    font-size: 0.7rem;
+    padding: 4px 8px;
+}
+
+/**************/
+/* CONTAINERS */
+/**************/
+.container-big { margin-bottom: 80px; }
+.container-medium { margin-bottom: 40px; }
+.container-small { margin-bottom: 20px; }
+
+/**************/
+/* LIST-LINKS */
+/**************/
+.list-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 12px 0;
+    font-size: 0.8rem;
+}
+
+.list-links .list-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    text-decoration: none;
+    background-color: var(--onBg-color);
+    color: var(--title-color);
+    transition: var(--ease);
+}
+.list-links .list-item:hover { color: var(--text-color-secondary); }
+.list-links .list-item .icon { font-size: 0.9rem; }
+
+/**************/
+/* ANIMATIONS */
+/**************/
+.animation-fadeIn { animation: fadeIn 1s; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes fadeInUp { from { opacity: 0; transform: translate3d(0, 100%, 0); } to { opacity: 1; transform: none; } }
+@keyframes fadeOutDown { from { opacity: 1; } to { opacity: 0; transform: translate3d(0, 100%, 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        transition: none !important;
+    }
+}
+
+/****************/
+/* MEDIA QUERY  */
+/****************/
+/* For medium screens (between 800px and 1049px) */
+@media (800px <= width <= 1049px) {
+    html { font-size: 16px; }
+    main { max-width: 750px; }
+}
+
+/* For small screens (between 600px and 799px) */
+@media (600px <= width <= 799px) {
+    html { font-size: 15px; }
+    main { max-width: 550px; }
+}
+
+/* For mobile screens (less than 600px): a 16 px margin on each side */
+@media (width < 600px) {
+    html { font-size: 14px; }
+    main { max-width: none; margin: 0 16px; }
+}

@@ -1,35 +1,56 @@
-/**
- * Creates a header element with the specified strings, items, item selected, and light mode.
- * 
- * @param {object} strings - The strings object that contains the language strings.
- * @param {object} navbarItems - The navbar items object that contains the navigation links.
- * @param {string} navbarItemSelected - The selected navbar item.
- * @param {boolean} lightMode - The light mode.
- * @returns {string} - The header HTML in string format.
- */
-export default function Header( strings, navbarItems, navbarItemSelected, lightMode ) {
-    const navLinks = Object.entries( navbarItems )
-        .map(([ text, href ]) => createNavItem( text, href, text === strings[navbarItemSelected] )).join("");
+'use strict';
 
-    return `
-        <a id="theme-toggle">
-            ${lightMode ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>'}
-        </a>
-        <nav>
-            ${navLinks}
-        </nav>
-        <a id="locale-toggle">
-            <i class="fa-solid fa-language"></i>
-        </a>
-    `;
-}
+import { h } from '../core/dom.js';
+import { languages } from '../core/i18n.js';
+import icon from './icon.js';
 
 /**
- * @param {string} text - The text of the nav item.
- * @param {string} href - The href of the nav item.
- * @param {boolean} isActive - Whether the nav item is active.
- * @returns {string} - The nav item HTML in string format.
+ * The top bar of every page: the light/dark switch, the navigation and the language button, which
+ * opens a window with every language.
+ *
+ * @param {object} ctx The app context.
+ * @param {string} current The id of the current page in `site.nav` (it is shown as active).
+ * @returns {HTMLElement[]} The skip link and the header.
  */
-function createNavItem( text, href, isActive = false ) {
-    return `<a href="${href}" class="${isActive ? "active" : ""}">${text}</a>`;
+export default function header(ctx, current) {
+    const { t, site } = ctx;
+
+    const modeButton = h('button', {
+        class: 'header__button', type: 'button',
+        onClick: () => ctx.set({ mode: ctx.state().scheme === 'dark' ? 'light' : 'dark' })
+    });
+    ctx.watch(state => {
+        const toLight = state.scheme === 'dark';
+        modeButton.replaceChildren(icon(toLight ? 'sun' : 'moon'));
+        modeButton.setAttribute('aria-label', t(toLight ? 'header.toLight' : 'header.toDark'));
+        modeButton.title = modeButton.getAttribute('aria-label');
+    });
+
+    const languageList = () => h('div', { class: 'languages' }, Object.entries(languages).map(([code, language]) =>
+        h('button', {
+            class: ['languages__item', code === t.code && 'languages__item--current'], type: 'button', lang: code,
+            'aria-current': code === t.code ? 'true' : null,
+            onClick: () => {
+                ctx.modal.close();
+                ctx.set({ locale: code });
+            }
+        }, language.name)));
+
+    const languageButton = h('button', {
+        class: 'header__button', type: 'button',
+        'aria-label': t('header.language'), title: t('header.language'),
+        onClick: () => ctx.modal.info(t('header.language'), languageList())
+    }, icon('language'));
+
+    return [
+        h('a', { class: 'skip-link', href: '#content' }, t('header.skip')),
+        h('header', { class: 'header' },
+            modeButton,
+            h('nav', { 'aria-label': t('header.nav') }, site.nav.map(item => h('a', {
+                href: item.href,
+                class: item.id === current ? 'active' : null,
+                'aria-current': item.id === current ? 'page' : null
+            }, t(`header.${item.id}`)))),
+            languageButton)
+    ];
 }

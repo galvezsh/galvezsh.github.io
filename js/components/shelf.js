@@ -1,48 +1,24 @@
-/**
- * Creates a shelf with the specified title, icon, and knowledge.
- * 
- * @param {string} title - The title of the shelf.
- * @param {string} icon - The icon of the shelf.
- * @param {Array} knowledge - The knowledge array.
- * @returns {HTMLElement} - The shelf HTML element.
- */
-export default function createShelf( title, icon, knowledge ) {
-    const container = document.createElement("div");
+'use strict';
 
-    const h2 = document.createElement("h2");
-    h2.innerHTML = `<i class="fa-solid fa-${icon}"></i>${title}`;
-    container.appendChild(h2);
-
-    knowledge.forEach(item => {
-        container.appendChild( createKnowledgeItem( item ) );
-    });
-
-    return container;
-}
+import { h, rich } from '../core/dom.js';
+import { heading } from './ui.js';
 
 /**
- * Creates a knowledge item with the specified item.
- * 
- * @param {object} item - The item object.
- * @returns {HTMLElement} - The knowledge item HTML element.
+ * A shelf of short entries, each with a button that opens the full detail in the modal window.
+ *
+ * @param {object} ctx The app context (for the modal).
+ * @param {object} options
+ * @param {string} options.title The heading.
+ * @param {string} options.icon The heading's icon.
+ * @param {Array<{title: string, summary: string, detail: string|Array, more: string}>} options.items The entries.
+ * @returns {HTMLElement[]} The heading and the entries.
  */
-function createKnowledgeItem( item ) {
-    const div = document.createElement("div");
-    div.classList.add("container-small");
-
-    const h3 = document.createElement("h3");
-    h3.textContent = item.title;
-
-    const p = document.createElement("p");
-    p.classList.add("m0");
-    p.textContent = item.content;
-
-    const btn = document.createElement("button");
-    btn.classList.add("primary", "small");
-    btn.textContent = item.textButton;
-    btn.onclick = item.onPress; // lambda mounted
-
-    div.append(h3, p, btn);
-    return div;
+export default function shelf(ctx, { title, icon, items }) {
+    return [
+        heading(icon, title),
+        items.map(item => h('div', { class: 'container-small reveal' },
+            h('h3', null, item.title),
+            h('p', { class: 'm0' }, rich(item.summary)),
+            h('button', { class: 'primary small', type: 'button', onClick: () => ctx.modal.info(item.title, item.detail) }, item.more)))
+    ];
 }
-

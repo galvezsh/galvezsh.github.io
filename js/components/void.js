@@ -1,38 +1,23 @@
+'use strict';
 
-export default class Void {
+import { h } from '../core/dom.js';
 
-    /**
-     * Initializes the void component and builds its structure. This one is special because it is not added to the DOM
-     * in the HTML file, but it is added here. This is for ensuring that the void is always present in the page, so the 
-     * developer can use it without worrying about the DOM structure.
-     */
-    constructor() {
-        this.body = document.querySelector( "body" );
-        this.void = document.createElement( "div" );
-        this.void.classList.add( "void", "animation-fadeIn" );
-        this.void.innerHTML = `<h1>Welcome to the void</h1>`;
+/**
+ * "Welcome to the void": a full-screen greeting on the first visit, gone after three seconds or
+ * at the first click or key.
+ */
+export function showVoid() {
+    const overlay = h('div', { class: 'void', 'aria-hidden': 'true' }, h('h1', null, 'Welcome to the void'));
 
-        this.body.prepend( this.void );
-    }
+    const hide = () => {
+        if (overlay.classList.contains('void--leaving')) return;
+        overlay.classList.add('void--leaving');
+        overlay.addEventListener('animationend', () => overlay.remove(), { once: true });
+        document.removeEventListener('keydown', hide);
+    };
 
-    /**
-     * Displays the void component with a fade-out animation after a set duration.
-     * The void is automatically hidden after 3 seconds.
-     */
-    showVoid() {
-        this.void.style.display = "flex";
-        setTimeout( () => this.hideVoid(), 3000 );
-    }
-
-    /**
-     * Hides the void component with a fade-out animation.
-     * The display is set to 'none' after the animation completes.
-     */
-    hideVoid() {
-        this.void.classList.add( "animation-fadeOut" );
-        this.void.addEventListener( "animationend", () => {
-            this.void.classList.remove( "animation-fadeOut" );
-            this.void.style.display = "none"; 
-        }, { once: true } );
-    }
+    overlay.addEventListener('click', hide);
+    document.addEventListener('keydown', hide);
+    document.body.append(overlay);
+    setTimeout(hide, 3000);
 }
