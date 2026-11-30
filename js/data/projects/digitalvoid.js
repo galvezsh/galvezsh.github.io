@@ -20,8 +20,9 @@ export default {
     end: null,
     repository: { name: 'galvezsh/galvezsh.github.io' },
     links: [ { id: 'site', href: '/' } ],
-    cover: { image: picturePath( 'image_1.webp' ) },
+    cover: { image: picturePath( 'dv_4.0.0.webp' ) },
     gallery: [
+        { src: picturePath( 'dv_4.0.0.webp' ) },
         { src: picturePath( 'image_1.webp' ) },
         { src: picturePath( 'dv_3.0.0.webp' ) },
         { src: picturePath( 'dv_2.0.4.webp' ) },
@@ -35,7 +36,7 @@ export default {
     ],
     /** Versions, newest first (texts: `history.<id>`). */
     history: [
-        { id: 'v4', version: '4.0.0', status: 'latest' },
+        { id: 'v4', version: '4.0.0', status: 'latest', image: picturePath( 'dv_4.0.0.webp' ) },
         { id: 'v3', version: '3.0.0', image: picturePath( 'dv_3.0.0.webp' ) },
         { id: 'v2', version: '2.0.4', image: picturePath( 'dv_2.0.4.webp' ) },
         { id: 'v031', version: '0.3.1', image: picturePath( 'eedg_0.3.1.webp' ) },

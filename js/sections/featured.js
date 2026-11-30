@@ -4,6 +4,7 @@ import { createElement } from '../core/dom.js';
 import { createButton, createSection } from '../components/ui.js';
 import createProjectCard from '../components/projectCard.js';
 import { featuredProjects, projects } from '../data/projects/index.js';
+import { refreshRepositoryList } from '../services/github.js';
 
 /**
  * Creates the featured projects section: the most worked-on projects (in the order of their
@@ -23,6 +24,9 @@ export default function createFeaturedSection( context ) {
     } );
 
     const cards = featuredProjects.map( project => createProjectCard( context, project ) );
+
+    // Fresh numbers from GitHub (the cards redraw their own line)
+    refreshRepositoryList();
 
     return createSection( {
         id: 'featured',

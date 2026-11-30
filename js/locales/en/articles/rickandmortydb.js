@@ -6,6 +6,10 @@ export default {
         what: "What it does",
         architecture: "Architecture"
     },
+    demo: {
+        title: "A demo app",
+        text: "It works perfectly, but it is not an app meant for everyday use: it was my **testing ground** to put into practice everything I was learning about Android (Jetpack Compose, clean architecture, dependency injection, paging…)."
+    },
     content: {
         what: "The app uses the public Rick and Morty API to show characters, episodes and locations, all linked together: from a character you reach their episodes and their location, and the other way round.",
         architecture: [

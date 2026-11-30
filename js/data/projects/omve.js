@@ -2,7 +2,7 @@
 
 /**
  * OMVE (Open Media Virtual Environment): turns a clean OpenMediaVault 8 into a complete, hardened
- * home server from one profile file. Repository not published yet (1.0 is close): no link.
+ * home server from one profile file.
  */
 export default {
     id: 'omve',
@@ -12,7 +12,7 @@ export default {
     featured: 2,
     start: '2026-11',
     end: null,
-    repository: { name: 'galvezsh/OMVE', private: true },
+    repository: { name: 'galvezsh/OMVE' },
     links: [],
     cover: { image: '/assets/projects/omve/cover.webp' },
     gallery: [],

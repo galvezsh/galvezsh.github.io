@@ -4,7 +4,8 @@
  * Facts about the site and its author, kept in one place. `name` is the site's brand: changing it
  * here changes it everywhere (header, footer, titles).
  */
-const github = 'https://github.com/galvezsh';
+const githubUser = 'galvezsh';
+const github = `https://github.com/${ githubUser }`;
 
 export const site = {
     name: 'Digital Void',
@@ -12,6 +13,9 @@ export const site = {
     author: 'Alberto Gálvez',
     handle: 'agalvezsh',
     storageKey: 'digitalvoid',
+
+    /** The GitHub account whose repositories the projects read their live data from. */
+    githubUser,
 
     /** The navigation bar: the label is `header.<id>`; `page` matches `<body data-page>`. */
     navigation: [

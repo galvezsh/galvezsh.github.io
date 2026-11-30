@@ -40,6 +40,6 @@ export default {
             ]
         ],
         spytower: "An OpenMediaVault plugin of my own: a page that **watches the server** (disks, pools, containers, virtual machines, CPU and network), sends an email when something goes wrong and when it is fixed, and speaks six languages. Built with HTML, CSS and JavaScript with no dependencies, like this website.",
-        status: "All seven blocks have been tested end to end in a virtual machine, including a full install from scratch. What is left is the final review before **version 1.0**, when the repository will be published."
+        status: "All seven blocks have been tested end to end in a virtual machine, including a full install from scratch, and the code is already published on GitHub."
     }
 };

@@ -136,7 +136,11 @@
 
 /* The article (js/components/articleView.js) */
 .article { display: grid; gap: clamp(28px, 4vw, 44px); max-width: 780px; scroll-margin-top: calc(var(--header) + 20px); }
-.article__section { scroll-margin-top: calc(var(--header) + 20px); }
+.article__section { min-width: 0; scroll-margin-top: calc(var(--header) + 20px); }
+
+/* Grid items grow to fit their content unless told otherwise: on a phone, wide content (code,
+   the drawn desktop) must shrink to the column instead of pushing the page sideways */
+.article > *, .article__section > *, .project-content > * { min-width: 0; }
 .article__section h2 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); }
 .article__section h3 { margin-top: 1.6em; font-size: 1.2rem; }
 .article__section .article__section { margin-top: 8px; }

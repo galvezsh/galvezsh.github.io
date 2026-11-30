@@ -59,11 +59,64 @@ function checkArticleSections( articleTexts, sections, projectId ) {
             if ( block.alt ) {
                 requireText( articleTexts, block.alt, projectId );
             }
+
+            checkRichBlock( articleTexts, block, projectId );
         }
 
         if ( section.sections ) {
             checkArticleSections( articleTexts, section.sections, projectId );
         }
+    }
+}
+
+/**
+ * Checks the texts of the richer blocks (cards, checklist, callout, commands, timelines).
+ *
+ * @param {object} articleTexts - The article's texts.
+ * @param {object} block - The block.
+ * @param {string} projectId - The project (for the message).
+ */
+function checkRichBlock( articleTexts, block, projectId ) {
+    for ( const item of block.cards ? block.items : [] ) {
+        requireText( articleTexts, `${ block.cards }.${ item.id }.text`, projectId );
+
+        if ( !item.name ) {
+            requireText( articleTexts, `${ block.cards }.${ item.id }.title`, projectId );
+        }
+
+        if ( block.subtitle ) {
+            requireText( articleTexts, `${ block.cards }.${ item.id }.${ block.subtitle }`, projectId );
+        }
+    }
+
+    for ( const key of [ block.checklist, block.title ].filter( Boolean ) ) {
+        requireText( articleTexts, key, projectId );
+    }
+
+    if ( block.callout ) {
+        requireText( articleTexts, `${ block.callout }.title`, projectId );
+        requireText( articleTexts, `${ block.callout }.text`, projectId );
+    }
+
+    for ( const item of block.commands ? block.items : [] ) {
+        requireText( articleTexts, `${ block.commands }.${ item.id }`, projectId );
+    }
+
+    for ( const timeline of block.timelines ?? [] ) {
+        requireText( articleTexts, timeline.title, projectId );
+
+        for ( const release of timeline.releases ) {
+            requireText( articleTexts, `releases.items.${ release.id }`, projectId );
+
+            if ( release.status ) {
+                requireText( articleTexts, `releases.${ release.status }`, projectId );
+            }
+        }
+    }
+
+    if ( block.themePicker ) {
+        requireText( articleTexts, 'customisation.picker', projectId );
+        requireText( articleTexts, 'customisation.basedOn', projectId );
     }
 }
 

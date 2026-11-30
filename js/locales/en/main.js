@@ -11,7 +11,10 @@ export default {
     common: {
         close: "Close",
         cancel: "Cancel",
-        now: "present"
+        now: "present",
+        copy: "Copy",
+        copied: "Copied to the clipboard",
+        copyFailed: "Could not copy: select it by hand"
     },
     header: {
         home: "Home",
@@ -285,7 +288,7 @@ export default {
                 tagline: "The agentic Ubuntu desktop: a script that turns a fresh Ubuntu into a computer ready to work with AI.",
                 summary: [
                     "Kinobu is a Bash script that sets up Ubuntu 26.04 LTS and GNOME with apps, developer tools, **AI agents truly built into the system**, a voice assistant and eight themes, asking before it changes anything.",
-                    "It grew from Omarchy and from my previous project, Orkestr OS. The repository is still private."
+                    "It grew from Omarchy and from my previous project, Orkestr OS."
                 ]
             },
             homelab: {
@@ -298,7 +301,7 @@ export default {
             },
             rickandmortydb: {
                 name: "Rick and Morty DB",
-                tagline: "An Android app about the show: characters, episodes and locations, all linked together.",
+                tagline: "A demo Android app about the show: characters, episodes and locations, all linked together.",
                 summary: "Mobile app about the 'Rick and Morty' series. Includes a database with characters, episodes, and locations, all interconnected. Built with modern technologies and Google’s recommended architecture."
             },
             omve: {
@@ -306,7 +309,15 @@ export default {
                 tagline: "Turns a clean OpenMediaVault install into a complete, hardened home server, from a single file.",
                 summary: [
                     "**OMVE** (*Open Media Virtual Environment*) is the natural next step after my home server guide: instead of explaining how to set it up step by step, **it does it by itself**. From a fresh OpenMediaVault 8 and a profile file, it builds a server with **NAS, Docker and virtual machines on ZFS**, hardened and identical every time.",
-                    "It includes **SpyTower**, its own dashboard inside the OpenMediaVault web interface that watches the server and sends alerts by email. It is almost ready for version 1.0, when the repository will be published."
+                    "It includes **SpyTower**, its own dashboard inside the OpenMediaVault web interface that watches the server and sends alerts by email. Its code is already published on GitHub."
+                ]
+            },
+            notifier: {
+                name: "Notifier",
+                tagline: "A REST API for reminders in Java with OpenLiberty and MicroProfile, built with hexagonal architecture and DDD.",
+                summary: [
+                    "A small REST API to manage reminders: create them, read them, change them, change their status and delete them.",
+                    "I made it as a **challenge and a demonstration**: a friend was working on this same project to learn, and I built it on my own to show him a way to do it and to put everything I know into a test application: a Java backend with **hexagonal architecture** and **Domain-Driven Design**, on Jakarta EE, MicroProfile and OpenLiberty."
                 ]
             }
         }
@@ -418,15 +429,16 @@ export default {
     covers: {
         kinobu: {
             label: "Illustration of Kinobu's desktop",
-            activities: "Activities",
-            date: "Sun 22 Nov  11:04",
+            date: "Mon 30 Nov  16:08",
             terminal: "Terminal",
             os: "OS",
             desktop: "Desktop",
             theme: "Theme",
             agent: "Agent",
             notice: "Claude Code has finished",
-            noticeText: "The changes are ready for review."
+            noticeText: "The changes are ready for review.",
+            applications: "Applications",
+            places: "Places"
         }
     }
 };

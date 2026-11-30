@@ -11,7 +11,10 @@ export default {
     common: {
         close: "Cerrar",
         cancel: "Cancelar",
-        now: "actualidad"
+        now: "actualidad",
+        copy: "Copiar",
+        copied: "Copiado al portapapeles",
+        copyFailed: "No se ha podido copiar: selecciónalo a mano"
     },
     header: {
         home: "Inicio",
@@ -285,7 +288,7 @@ export default {
                 tagline: "El escritorio Ubuntu agéntico: un script que convierte un Ubuntu recién instalado en un ordenador listo para trabajar con IA.",
                 summary: [
                     "Kinobu es un script de Bash que prepara Ubuntu 26.04 LTS y GNOME con las apps, las herramientas de desarrollo, **agentes de IA integrados de verdad**, un asistente de voz y ocho temas, preguntando antes de cambiar nada.",
-                    "Nace de Omarchy y de mi proyecto anterior, Orkestr OS. El repositorio todavía es privado."
+                    "Nace de Omarchy y de mi proyecto anterior, Orkestr OS."
                 ]
             },
             homelab: {
@@ -298,7 +301,7 @@ export default {
             },
             rickandmortydb: {
                 name: "Rick and Morty DB",
-                tagline: "App Android sobre la serie: personajes, episodios y localizaciones conectados entre sí.",
+                tagline: "App Android de demostración sobre la serie: personajes, episodios y localizaciones conectados entre sí.",
                 summary: "Aplicación móvil sobre la serie 'Rick y Morty'. Contiene base de datos con personajes, episodios y localizaciones, interconectados. Desarrollada con tecnologías actuales y arquitectura recomendada por Google."
             },
             omve: {
@@ -306,7 +309,15 @@ export default {
                 tagline: "Convierte una instalación limpia de OpenMediaVault en un servidor doméstico completo y reforzado, a partir de un solo archivo.",
                 summary: [
                     "**OMVE** (*Open Media Virtual Environment*) es la evolución natural de mi guía del servidor casero: en lugar de explicar cómo configurarlo paso a paso, **lo hace él solo**. Partiendo de un OpenMediaVault 8 recién instalado y de un archivo de perfil, deja listo un servidor con **NAS, Docker y máquinas virtuales sobre ZFS**, endurecido y con el mismo resultado cada vez.",
-                    "Incluye **SpyTower**, un panel propio dentro de la web de OpenMediaVault que vigila el servidor y avisa por correo. Está casi listo para su versión 1.0; el repositorio se publicará entonces."
+                    "Incluye **SpyTower**, un panel propio dentro de la web de OpenMediaVault que vigila el servidor y avisa por correo. Su código ya está publicado en GitHub."
+                ]
+            },
+            notifier: {
+                name: "Notifier",
+                tagline: "API REST de recordatorios en Java con OpenLiberty y MicroProfile, hecha con arquitectura hexagonal y DDD.",
+                summary: [
+                    "Una pequeña API REST para gestionar recordatorios: crearlos, consultarlos, modificarlos, cambiar su estado y borrarlos.",
+                    "La hice como **reto y demostración**: un amigo estaba trabajando en este mismo proyecto para aprender, y yo lo desarrollé por mi cuenta para enseñarle una forma de hacerlo y aplicar todo lo que sé en una aplicación de prueba: un backend en Java con **arquitectura hexagonal** y **Domain-Driven Design**, sobre Jakarta EE, MicroProfile y OpenLiberty."
                 ]
             }
         }
@@ -418,15 +429,16 @@ export default {
     covers: {
         kinobu: {
             label: "Ilustración del escritorio de Kinobu",
-            activities: "Actividades",
-            date: "dom 22 nov  11:04",
+            date: "lun 30 nov  16:08",
             terminal: "Terminal",
             os: "SO",
             desktop: "Escritorio",
             theme: "Tema",
             agent: "Agente",
             notice: "Claude Code ha terminado",
-            noticeText: "Los cambios están listos para revisar."
+            noticeText: "Los cambios están listos para revisar.",
+            applications: "Aplicaciones",
+            places: "Lugares"
         }
     }
 };

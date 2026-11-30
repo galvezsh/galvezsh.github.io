@@ -11,6 +11,7 @@ import createTimeline from '../components/timeline.js';
 import { openPictureViewer } from '../components/pictureViewer.js';
 import { techs } from '../data/catalog.js';
 import { projects } from '../data/projects/index.js';
+import { refreshCommitCount, refreshRepositoryList } from '../services/github.js';
 
 /** How many other projects are suggested at the end of the page. */
 const OTHER_PROJECTS_SHOWN = 3;
@@ -26,6 +27,13 @@ const OTHER_PROJECTS_SHOWN = 3;
  */
 export default function createProjectDetail( context, project ) {
     const article = project.article ? createArticle( context, project ) : null;
+
+    // Fresh numbers from GitHub: every repository (also for the other projects' cards) and this
+    // project's commits; nothing is asked if the saved answers are still fresh
+    if ( project.repository && !project.repository.private ) {
+        refreshRepositoryList();
+        refreshCommitCount( project.repository.name );
+    }
 
     // Main column: summary, pictures, article and version history
     const mainColumn = createElement( 'div', { class: 'project-content' },

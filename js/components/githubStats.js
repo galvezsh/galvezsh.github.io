@@ -2,12 +2,13 @@
 
 import { createElement } from '../core/dom.js';
 import createIcon from './icon.js';
-import { github } from '../data/github.js';
+import { getRepositoryData as readRepositoryData, isSampleData, onGithubDataChange } from '../services/github.js';
 
 /**
- * A project's GitHub data (read from `js/data/github.js`): stars, forks, main language, last update
- * and commits. A private repository only says that it is private; a project without a repository
- * shows nothing on its card.
+ * A project's GitHub data: stars, forks, main language, last update and commits. The numbers come
+ * from `js/services/github.js` (live from GitHub, or the saved snapshot), and the line and the panel
+ * redraw themselves when fresher numbers arrive. A private repository only says that it is private;
+ * a project without a repository shows nothing on its card.
  */
 
 /** Milliseconds in a day. */
@@ -46,7 +47,25 @@ export function getRepositoryData( project ) {
         return null;
     }
 
-    return github.repositories[ project.repository.name ] ?? null;
+    return readRepositoryData( project.repository.name );
+}
+
+/**
+ * Fills an element now and again whenever fresher GitHub data arrives (until the page is drawn
+ * again).
+ *
+ * @param {object} context - The app context (for the cleanup).
+ * @param {HTMLElement} container - The element to fill.
+ * @param {() => Array} createContent - Builds its content.
+ * @returns {HTMLElement} The same element.
+ */
+function fillAndKeepUpdated( context, container, createContent ) {
+    const fill = () => container.replaceChildren( ...[ createContent() ].flat().filter( Boolean ) );
+
+    fill();
+    context.addCleanup( onGithubDataChange( fill ) );
+
+    return container;
 }
 
 /**
@@ -67,17 +86,21 @@ export function createGithubLine( context, project ) {
         return createElement( 'span', { class: 'gh-line gh-line--private' }, createIcon( 'lock', { size: 14 } ), translate( 'github.private' ) );
     }
 
-    const data = getRepositoryData( project );
+    const line = createElement( 'span', { class: 'gh-line', title: isSampleData() ? translate( 'github.sample' ) : null } );
 
-    if ( !data ) {
-        return null;
-    }
+    return fillAndKeepUpdated( context, line, () => {
+        const data = getRepositoryData( project );
 
-    return createElement( 'span', { class: 'gh-line', title: github.isSample ? translate( 'github.sample' ) : null },
-        createElement( 'span', { 'aria-label': translate( 'github.stars' ) }, createIcon( 'star', { size: 14 } ), String( data.stars ) ),
-        createElement( 'span', { 'aria-label': translate( 'github.forks' ) }, createIcon( 'fork', { size: 14 } ), String( data.forks ) ),
-        createElement( 'span', null, createIcon( 'clock', { size: 14 } ), formatTimeAgo( translate, data.pushedAt ) )
-    );
+        if ( !data ) {
+            return [];
+        }
+
+        return [
+            createElement( 'span', { 'aria-label': translate( 'github.stars' ) }, createIcon( 'star', { size: 14 } ), String( data.stars ) ),
+            createElement( 'span', { 'aria-label': translate( 'github.forks' ) }, createIcon( 'fork', { size: 14 } ), String( data.forks ) ),
+            createElement( 'span', null, createIcon( 'clock', { size: 14 } ), formatTimeAgo( translate, data.pushedAt ) )
+        ];
+    } );
 }
 
 /**
@@ -113,15 +136,20 @@ export function createGithubPanel( context, project ) {
         rel: 'noopener'
     }, repository.name, createIcon( 'external', { size: 14 } ) );
 
-    const data = getRepositoryData( project );
-    const figures = data ? createFigures( context, data ) : createElement( 'p', null, translate( 'github.noData' ) );
+    // The figures, redrawn when fresher numbers arrive from GitHub
+    const figuresArea = fillAndKeepUpdated( context, createElement( 'div' ), () => {
+        const data = getRepositoryData( project );
+        const figures = data ? createFigures( context, data ) : createElement( 'p', null, translate( 'github.noData' ) );
 
-    const sampleNotice = github.isSample && createElement( 'p', { class: 'gh-panel__note' },
-        createIcon( 'info', { size: 14 } ),
-        translate( 'github.sample' )
-    );
+        const sampleNotice = isSampleData() && createElement( 'p', { class: 'gh-panel__note' },
+            createIcon( 'info', { size: 14 } ),
+            translate( 'github.sample' )
+        );
 
-    return createElement( 'section', { class: 'gh-panel' }, title, repositoryLink, figures, sampleNotice );
+        return [ figures, sampleNotice ];
+    } );
+
+    return createElement( 'section', { class: 'gh-panel' }, title, repositoryLink, figuresArea );
 }
 
 /**

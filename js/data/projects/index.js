@@ -5,6 +5,7 @@ import kinobu from './kinobu.js';
 import homelab from './homelab.js';
 import omve from './omve.js';
 import rickandmortydb from './rickandmortydb.js';
+import notifier from './notifier.js';
 
 /**
  * Every project. To add one: a file `js/data/projects/<id>.js` (copy one of these), an import and
@@ -17,7 +18,7 @@ import rickandmortydb from './rickandmortydb.js';
  * on GitHub, or null), `links` (`{ id, href }`, label `projects.links.<id>`), `cover`
  * (`{ image }`, `{ phones: [...] }`, `{ drawn: 'kinobu' }` or null for a generic drawn one), `gallery`, `article`, `history`.
  */
-const allProjects = [ digitalvoid, kinobu, omve, homelab, rickandmortydb ];
+const allProjects = [ digitalvoid, kinobu, omve, homelab, rickandmortydb, notifier ];
 
 /**
  * Compares two projects to order them newest first: those still going on first, then by the

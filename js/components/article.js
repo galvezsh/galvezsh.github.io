@@ -3,6 +3,15 @@
 import { createElement } from '../core/dom.js';
 import { createParagraphs } from './ui.js';
 import { openPictureViewer } from './pictureViewer.js';
+import createKinobuThemePicker from './kinobuThemePicker.js';
+import {
+    createCalloutBlock,
+    createCardsBlock,
+    createChecklistBlock,
+    createCodeBlock,
+    createCommandsBlock,
+    createReleaseTimelinesBlock
+} from './articleBlocks.js';
 
 /**
  * Creates a project's article: its index (nested like the sections) and the sections themselves.
@@ -13,7 +22,10 @@ import { openPictureViewer } from './pictureViewer.js';
  * - `{ text }`: paragraphs and bullet lists;
  * - `{ image, alt }`: a picture that opens the picture viewer (`{lang}` in its path becomes the
  *   language's code, for pictures with text inside);
- * - `{ video }`: a YouTube video id, embedded from youtube-nocookie.com.
+ * - `{ video }`: a YouTube video id, embedded from youtube-nocookie.com;
+ * - `{ cards }`, `{ checklist }`, `{ callout }`, `{ code }`, `{ commands }`, `{ timelines }`: see
+ *   `articleBlocks.js`;
+ * - `{ themePicker: true }`: Kinobu's theme playground (`kinobuThemePicker.js`).
  *
  * @param {object} context - The app context.
  * @param {object} project - The project.
@@ -42,7 +54,40 @@ export default function createArticle( context, project ) {
             return createFigure( block );
         }
 
-        return createVideo( block.video );
+        if ( block.video ) {
+            return createVideo( block.video );
+        }
+
+        if ( block.cards ) {
+            return createCardsBlock( articleText, block );
+        }
+
+        if ( block.checklist ) {
+            return createChecklistBlock( articleText, block );
+        }
+
+        if ( block.callout ) {
+            return createCalloutBlock( articleText, block );
+        }
+
+        if ( block.code ) {
+            return createCodeBlock( context, block );
+        }
+
+        if ( block.commands ) {
+            return createCommandsBlock( articleText, block );
+        }
+
+        if ( block.timelines ) {
+            return createReleaseTimelinesBlock( translate, articleText, block );
+        }
+
+        if ( block.themePicker ) {
+            return createKinobuThemePicker( context, articleText );
+        }
+
+        console.warn( '[article] Unknown block:', block );
+        return null;
     }
 
     /**

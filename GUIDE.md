@@ -322,6 +322,8 @@ export function createCard( { icon, title, subtitle, text, footer } ) {
 | `projectCard.js`, `projectCover.js` | A project's card and its cover |
 | `githubStats.js` | The GitHub data: the card's line and the project page's panel |
 | `article.js` | A project's article with its index |
+| `articleBlocks.js` | The richer article blocks: cards, checklists, a notice, a code box with a copy button, commands and release timelines |
+| `kinobuThemePicker.js` | The theme playground of Kinobu's page |
 | `timeline.js` | The timeline (experience, education, versions) |
 | `dialog.js`, `pictureViewer.js` | Windows (confirmation) and the picture viewer |
 | `typewriter.js` | The text that types itself on the home page |
@@ -450,9 +452,21 @@ blocks a project does not have (no pictures, no article…) simply do not appear
 ### The articles (`components/article.js`)
 
 The structure (sections, subsections, which block goes where) is in the project's data; the texts in
-`locales/<language>/articles/<id>.js`. Each block is a text, a picture or a video. If a picture's
+`locales/<language>/articles/<id>.js`. Each block is a text, a picture or a video, or one of the
+richer blocks of `articleBlocks.js`: cards (`{ cards }`), a checklist, a notice (`{ callout }`), a
+code box with a copy button, a list of commands and release timelines side by side. If a picture's
 path contains `{lang}`, it is replaced with the language: that is how diagrams with text inside have
 one version per language (`diagram-raid10.es.svg`, `diagram-raid10.en.svg`).
+
+Kinobu's article uses all of them: it is Kinobu's own website inside the portfolio.
+
+### Kinobu's theme playground (`components/kinobuThemePicker.js`)
+
+In the *Customisation* section of Kinobu's page there is a button per Kinobu theme
+(`js/data/kinobuThemes.js`) and the drawn desktop. Picking a theme writes its seven colours as CSS
+variables **on that area only**, not on `<html>`, so only that area changes; the colours derived
+from them (borders, glow…) are worked out again for the area in `article-blocks.css`. It follows the
+page's light or dark mode (through `watchState`) and the choice is not saved.
 
 ### The picture viewer and the windows (`dialog.js`, `pictureViewer.js`)
 
@@ -468,11 +482,27 @@ ending and types the next, for ever. The timings are constants at the top of the
 the page is drawn again (when the language changes). With "reduce motion", the sentence appears
 complete and still.
 
-### The GitHub data (`components/githubStats.js`)
+### The GitHub data (`services/github.js` and `components/githubStats.js`)
 
-The website **never calls GitHub**: it reads `js/data/github.js`. For now it holds sample data (and
-the website says so); later a local tool will fill in that file. Private repositories only show
-"Private".
+The numbers of each project (stars, forks, language, last update and commits) come **live from
+GitHub**, asked by the visitor's own browser to GitHub's public API. No password or token is
+involved: the data is public, and a token must never be put in a website, where anyone could read it.
+
+- **One call brings every repository** of the account (`/users/galvezsh/repos`): the projects list
+  and the home page make it, and all the cards get their numbers at once.
+- **One more call counts the commits** of a single repository, on its project page. GitHub does
+  not give that number directly: asking for one commit per page, the link to the last page says how
+  many pages, that is, how many commits there are.
+- **Everything is kept in the browser for an hour** (`localStorage`). Moving around the site, or
+  coming back soon, does not call GitHub again. GitHub allows 60 calls per hour to each visitor,
+  and a visit uses two or three at most.
+- **Until the answer arrives, or if GitHub cannot be reached**, the snapshot in
+  `js/data/github.js` is shown, so the numbers are never missing. It is worth refreshing it now and
+  then.
+- **The components redraw themselves**: the card's line and the project page's panel listen with
+  `onGithubDataChange` and update in place when fresher numbers arrive; nothing else is drawn again.
+
+Private repositories only show "Private".
 
 ---
 
@@ -480,9 +510,10 @@ the website says so); later a local tool will fill in that file. Private reposit
 
 - **Never `innerHTML`**: everything is created with `createElement` and texts always go in as text.
   Even if a text contained `<script>`, it would be shown written out, never run.
-- **Nothing from other sites**: no Google fonts, no icon library, no analytics. The only exception is
-  the YouTube video in the home server guide, loaded from `youtube-nocookie.com` (it sets no cookies
-  until it is played).
+- **Almost nothing from other sites**: no Google fonts, no icon library, no analytics. The
+  exceptions are the projects' GitHub numbers (the browser asks `api.github.com`, so GitHub sees the
+  visitor's address, as with any link to GitHub) and the YouTube video in the home server guide,
+  loaded from `youtube-nocookie.com` (it sets no cookies until it is played).
 - **No cookies**: the preferences are in the browser's `localStorage` and never leave it.
 - **Only what is needed is downloaded**: the texts of one language, the articles only on their page
   and the pictures when they are about to enter the screen (`loading="lazy"`).

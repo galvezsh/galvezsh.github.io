@@ -7,7 +7,8 @@ projects (with filters by category, technology and status) and my tech stack, in
 English. Version 4.0: a new interface over the same engine as 3.0.
 
 Plain **HTML, CSS and JavaScript** (ES modules): no framework, no npm, no build step, nothing
-loaded from other sites (except one YouTube video in the home server guide).
+loaded from other sites, except the live GitHub data of the projects (read from GitHub's public API)
+and one YouTube video in the home server guide.
 
 ## Run it
 
@@ -33,7 +34,7 @@ python3 -m http.server 8000
 |---|---|
 | Add a project | `js/data/projects/<id>.js` (copy one), add it in `js/data/projects/index.js`, its texts in `projects.items.<id>` of `js/locales/<es,en>/main.js`, its article (optional) in `js/locales/<es,en>/articles/<id>.js`, pictures in `assets/projects/<id>/` |
 | Add a technology or category for the filters | `js/data/catalog.js` (and the category's name in `projects.categories`) |
-| GitHub data (stars, forks...) | `js/data/github.js` (sample data for now) |
+| GitHub data (stars, forks...) | Read live from GitHub (`js/services/github.js`); `js/data/github.js` is the snapshot used until it arrives or if GitHub fails |
 | Featured projects on the home page | `featured: 1`, `2`, `3` in each project's file |
 | Experience, education, certificates | `js/data/journey.js` and `home.experience`, `home.education` in the locales |
 | The stack | `js/data/stack.js` |

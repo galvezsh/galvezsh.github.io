@@ -5,6 +5,7 @@ import createIcon from '../components/icon.js';
 import { createButton } from '../components/ui.js';
 import createProjectCard from '../components/projectCard.js';
 import { getRepositoryData } from '../components/githubStats.js';
+import { refreshRepositoryList } from '../services/github.js';
 import { categories, statuses, techs } from '../data/catalog.js';
 import { compareNewestFirst, projects } from '../data/projects/index.js';
 
@@ -102,6 +103,9 @@ export default function createProjectList( context ) {
     }
 
     updateList();
+
+    // Fresh numbers from GitHub for every card (the cards redraw their own line)
+    refreshRepositoryList();
 
     // The page: heading, filters, count and grid
     const heading = createElement( 'header', { class: 'section__head' },

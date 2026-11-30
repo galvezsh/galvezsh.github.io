@@ -37,17 +37,18 @@ engine stays DigitalVoid's / Kinobu Web's: plain HTML, CSS and ES modules, no de
 - AC6: The header (brand, navigation, light/dark) and the footer (links, social, preferences
   reset) are on every page; on 390 px the navigation is reachable through a menu button.
 - AC7: Projects: Digital Void (this website, with its version history), Kinobu, OMVE, Homelab
-  (the home server guide) and Rick and Morty DB.
-- AC8: GitHub data shows on cards and on the project page from `js/data/github.js`; while it is
-  sample data the page marks it as such. Private repositories show "private", without a link.
-- AC9: Nothing is loaded from other sites except the Homelab article's YouTube video
-  (youtube-nocookie).
+  (the home server guide), Rick and Morty DB and Notifier.
+- AC8: GitHub data shows on cards and on the project page, read live from GitHub's public API by
+  the visitor's browser (one call for all repositories, one per project for its commits, kept an
+  hour); until it arrives or if it fails, the snapshot in `js/data/github.js` is shown. Private
+  repositories show "private", without a link.
+- AC9: Nothing is loaded from other sites except GitHub's public API (AC8) and the Homelab
+  article's YouTube video (youtube-nocookie).
 - AC10: Dark and light mode, saved in the browser; reduced motion respected; no horizontal scroll
   at 390 px.
 
 ## Out of scope (for now)
 - Languages other than Spanish and English (a locale folder and a line).
-- Fetching GitHub data (a local tool that writes `js/data/github.js` comes later).
 - Redirects from the old URLs (`/home/`, `/about/`, `/documents/...`): when it replaces the old site.
 - The final name and domain (digitalvoid.es expires soon): the name lives in `js/data/site.js`.
 

@@ -14,13 +14,19 @@ const DOCK_APPS = [
     { icon: 'code', tone: 'muted' }
 ];
 
+/** The system icons on the right of the top bar. */
+const TRAY_ICONS = [ 'wifi', 'bluetooth', 'volume', 'battery' ];
+
+/** How many workspaces the top bar shows (the first one, active, is drawn wider). */
+const WORKSPACE_COUNT = 4;
+
 /** The colours shown as small squares in the terminal (like fastfetch does). */
 const PALETTE_SWATCHES = [ 'accent', 'secondary', 'muted', 'text', 'surface' ];
 
 /**
- * Creates Kinobu's cover: a drawn GNOME desktop with Kinobu (top panel, wallpaper, a terminal with
- * fastfetch, a notification and the dock), built only with HTML and CSS and painted with this
- * site's colours. It scales with the cover's width (CSS container units). Texts:
+ * Creates Kinobu's cover: a drawn GNOME desktop with Kinobu (the top bar as Kinobu sets it up,
+ * wallpaper, a terminal with fastfetch, a notification and the dock), built only with HTML and CSS
+ * and painted with this site's colours. It scales with the cover's width (CSS container units). Texts:
  * `covers.kinobu.*`.
  *
  * @param {object} context - The app context.
@@ -29,12 +35,7 @@ const PALETTE_SWATCHES = [ 'accent', 'secondary', 'muted', 'text', 'surface' ];
 export default function createKinobuDesktop( context ) {
     const coverText = key => context.translate( `covers.kinobu.${ key }` );
 
-    // Top panel: Activities, date and the system tray
-    const topPanel = createElement( 'div', { class: 'desktop__panel', 'aria-hidden': 'true' },
-        createElement( 'span', { class: 'desktop__pill' }, coverText( 'activities' ) ),
-        createElement( 'span', null, coverText( 'date' ) ),
-        createElement( 'span', { class: 'desktop__tray' }, createElement( 'i' ), createElement( 'i' ), createElement( 'i' ) )
-    );
+    const topPanel = createTopBar( coverText );
 
     // Wallpaper with the terminal window and a notification
     const wallpaper = createElement( 'div', { class: 'desktop__wall', 'aria-hidden': 'true' },
@@ -48,6 +49,37 @@ export default function createKinobuDesktop( context ) {
     const dock = createElement( 'div', { class: 'desktop__dock', 'aria-hidden': 'true' }, dockIcons );
 
     return createElement( 'div', { class: 'desktop', role: 'img', 'aria-label': coverText( 'label' ) }, topPanel, wallpaper, dock );
+}
+
+/**
+ * Creates the top bar as Kinobu sets it up: on the left the workspaces and the "Applications" and
+ * "Places" menus; in the centre the date, the time and the weather; on the right the system icons.
+ *
+ * @param {(key: string) => string} coverText - Reads a text of the cover.
+ * @returns {HTMLElement} The top bar.
+ */
+function createTopBar( coverText ) {
+    const workspaceDots = Array.from( { length: WORKSPACE_COUNT }, ( unused, workspaceIndex ) => createElement( 'i', {
+        class: workspaceIndex === 0 ? 'desktop__workspace desktop__workspace--active' : 'desktop__workspace'
+    } ) );
+
+    const leftSide = createElement( 'span', { class: 'desktop__left' },
+        createElement( 'span', { class: 'desktop__workspaces' }, workspaceDots ),
+        createElement( 'span', null, coverText( 'applications' ) ),
+        createElement( 'span', null, coverText( 'places' ) )
+    );
+
+    const clockAndWeather = createElement( 'span', { class: 'desktop__clock' },
+        createElement( 'span', null, coverText( 'date' ) ),
+        createIcon( 'sun', { size: 14 } ),
+        createElement( 'span', null, '16 °C' )
+    );
+
+    const systemIcons = createElement( 'span', { class: 'desktop__tray' },
+        TRAY_ICONS.map( iconName => createIcon( iconName, { size: 14 } ) )
+    );
+
+    return createElement( 'div', { class: 'desktop__panel', 'aria-hidden': 'true' }, leftSide, clockAndWeather, systemIcons );
 }
 
 /**
@@ -67,7 +99,10 @@ function createTerminalWindow( coverText ) {
         createElement( 'p', { class: 'term__rule' }, '──────────' ),
         createInfoLine( coverText( 'os' ), 'Ubuntu 26.04 LTS' ),
         createInfoLine( coverText( 'desktop' ), 'GNOME 50 · Wayland' ),
-        createInfoLine( coverText( 'theme' ), 'Kinobu' ),
+        createElement( 'p', null,
+            createElement( 'span', { class: 'term__key' }, `${ coverText( 'theme' ) }: ` ),
+            createElement( 'span', { class: 'term__value term__theme' }, 'Kinobu' )
+        ),
         createInfoLine( coverText( 'agent' ), 'Claude Code' ),
         createElement( 'p', { class: 'term__swatches' }, PALETTE_SWATCHES.map( tone => createElement( 'i', { class: `tone-${ tone }` } ) ) )
     );

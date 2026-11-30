@@ -16,18 +16,19 @@ js/main.js              Picks the page from data-page
 js/core/                The engine: app (state, drawing, context), dom (createElement, createSvgElement,
                         formatText), store, i18n (translate), theme, reveal
 js/components/          Reusable pieces: header, footer, logo, icon, ui, dialog, pictureViewer,
-                        projectCard, projectCover, githubStats, timeline, article, typewriter,
-                        toast, languageMenu, kinobuDesktop, kinobuLogo
+                        projectCard, projectCover, githubStats, timeline, article, articleBlocks,
+                        typewriter, toast, languageMenu, kinobuDesktop, kinobuLogo, kinobuThemePicker
 js/sections/            Pieces of pages: hero (+ facts), experience, featured, skills (stack + knowledge),
                         education, contactCallToAction, projectList, projectDetail
 js/pages/               home, projects (list or ?id=), contact, notFound
+js/services/            github.js: live GitHub data (one call for all repositories, one per project for
+                        its commits, kept an hour in the browser, snapshot as fallback)
 js/data/                site, profile, stack, journey (experience, education, certificates),
                         catalog (categories, statuses, techs), github (repo data), themes,
+                        kinobuThemes (Kinobu's 8 themes, for its page only),
                         projects/<id>.js (+ <id>.article.js)
 js/locales/<code>/      main.js (site texts) and articles/<id>.js (loaded only on that project's page)
 assets/                 fonts, images/profile.webp, documents (CVs, certificates), stack logos, projects/<id>/
-home/, about/, documents/ Redirects from the old addresses (2.x/3.x) to their 4.0 pages
-resources/documents/    The PDFs at their old address (links to the CVs are out there)
 tools/                  check-keys.mjs (data → texts), check-locales.mjs (languages vs es)
 specs/                  Specs: 001-portfolio
 ```
@@ -62,7 +63,11 @@ specs/                  Specs: 001-portfolio
 - **Colours** only through the variables of `css/tokens.css` (palette in `js/data/themes.js`).
   Check new UI in dark and light, at 390 px wide (no horizontal scroll) and with reduced motion.
 - Absolute paths (`/css/...`, `/assets/...`): the site is served from its root.
-- GitHub data is read from `js/data/github.js` only; the site never calls GitHub.
+- GitHub: the visitor's browser reads public data from `api.github.com` through
+  `js/services/github.js` only (no token, ever: the data is public). Components never call GitHub
+  themselves; they read `getRepositoryData` and redraw on `onGithubDataChange`. The snapshot in
+  `js/data/github.js` covers the time before the answer and any failure. The only other outside
+  request is the YouTube video of the Homelab guide.
 
 ## Documentation
 

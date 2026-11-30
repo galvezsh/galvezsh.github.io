@@ -13,7 +13,11 @@ rewritten so a person can read it. 3.0 stays in the `v3.0` branch.
 - **Projects**: a page with every project, a search box and filters by category, technology and
   status, kept in the address so a filtered list can be shared. Each project has its own page:
   summary, GitHub data, technologies, pictures, its article and, for this website, the version
-  history. Projects: Kinobu, OMVE, Digital Void, the home server guide and Rick and Morty DB.
+  history. Projects: Kinobu, OMVE, Digital Void, the home server guide, Rick and Morty DB and
+  Notifier.
+- **Kinobu's page is Kinobu's website**: why it exists, its name, its origin, what you get, its
+  apps, installation, its releases and Orkestr OS's, and a section to try Kinobu's eight themes on
+  the drawn desktop (only that section changes colour).
 - **Home page** in order of importance: introduction with quick facts and a terminal that types
   itself, work experience with companies, featured projects, stack and knowledge, education and
   certifications.
@@ -23,8 +27,6 @@ rewritten so a person can read it. 3.0 stays in the `v3.0` branch.
   its page.
 - **Picture viewer** and native dialogs; drawn covers for projects without pictures.
 - `GUIDE.md`: how the website works inside.
-- Redirects from the old addresses (`/home/`, `/about/`, `/documents/…`); the CVs and certificates
-  stay at their old address too.
 
 ### Changed
 
@@ -36,7 +38,8 @@ rewritten so a person can read it. 3.0 stays in the `v3.0` branch.
 ### Removed
 
 - The *About* page (its version history moved to the Digital Void project) and the *Documents*
-  page (its documents became projects).
+  page (its documents became projects). Their old addresses are not redirected (the author's
+  choice); the PDFs moved from `resources/documents/` to `assets/documents/`.
 
 ## [3.0.0] — 2026-11-22
 

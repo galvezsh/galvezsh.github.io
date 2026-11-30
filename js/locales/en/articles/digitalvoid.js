@@ -11,16 +11,17 @@ export default {
     content: {
         idea: [
             "I wanted a website that was truly mine: one I could understand line by line, that loaded instantly and that could grow without depending on anyone. That is why it uses no React, no Bootstrap and no framework at all: **only what the browser already knows how to do**.",
-            "Each version has rewritten the previous one with what I learned. Version 4.0 keeps the 3.0 engine and changes the face: a new, more modern interface and a website designed as a portfolio."
+            "Each version has rewritten the previous one with what I learned. Version 4.0 keeps the 3.0 engine, rewritten so anyone can read it, and changes the face: a new, more modern interface and a website designed as a portfolio."
         ],
         engine: [
             "The engine fits in a few files in `js/core/`:",
             [
-                "**`h()`** creates each element with `document.createElement`; text always goes in as text, never as HTML, so nothing can inject code.",
-                "**An observable store** keeps the language and mode in the browser (no cookies) and tells whoever needs it when they change.",
-                "**Languages on demand**: each language is a file that is only downloaded when used, and each project's article only loads on its own page.",
-                "**Seven-colour themes**: switching between light and dark only rewrites a few CSS variables, without redrawing the page.",
-                "**Components as functions** `(ctx) => Node`: the project card, the timeline or the picture viewer are written once and reused on every page."
+                "**`createElement()`** (`dom.js`) creates each element with `document.createElement`; text always goes in as text, never as HTML, so nothing can inject code.",
+                "**An observable store** (`store.js`) keeps the language and mode in the browser (no cookies) and tells whoever needs it when they change.",
+                "**Languages on demand** (`i18n.js`): each language is a file that is only downloaded when used, each project's article only loads on its own page and components read the texts with `translate( 'key' )`.",
+                "**Seven-colour themes** (`theme.js`): switching between light and dark only rewrites a few CSS variables, without redrawing the page.",
+                "**Components as functions** `createX( context )`: `createProjectCard`, `createTimeline` or `openPictureViewer` are written once and reused on every page; the `context` gives them the texts, the preferences and the notices.",
+                "**Code for people**: names that say what they do, small functions and separate blocks, in the same style as 2.x. The repository's `GUIDE.md` explains how everything works inside."
             ]
         ],
         efficient: [
@@ -33,7 +34,7 @@ export default {
         v4: {
             name: "Digital Void",
             date: "November 2026 - Present",
-            content: "A full redesign of the interface and the website turned into a portfolio: projects with filters and their own page, room for GitHub data, experience on the home page, a picture viewer and native dialogs. The 3.0 engine stays."
+            content: "A full redesign of the interface and the website turned into a portfolio: projects with filters and their own page, room for GitHub data, experience on the home page, a contact page, English, a picture viewer and native dialogs. The 3.0 engine stays, rewritten to read easily."
         },
         v3: {
             name: "Digital Void",

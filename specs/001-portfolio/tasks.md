@@ -8,5 +8,5 @@
 - [x] T8: The author's review: Kinobu Web out, Homelab guide simplified, new home layout, OMVE added
 - [ ] T9: Real covers for Kinobu and Kinobu Web; final name and domain
 - [x] T10: English locale (+ per-language diagrams)
-- [ ] T11: `tools/github-stats.mjs`: write `js/data/github.js` from `gh api` (sample: false)
+- [x] T11: Live GitHub data in the browser (`js/services/github.js`), with cache and snapshot (AC8)
 - [ ] T12: Redirects from the old URLs, then replace galvezsh.github.io (author's decision)

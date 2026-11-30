@@ -11,7 +11,7 @@ export default {
     featured: 1,
     start: '2026-11',
     end: null,
-    repository: { name: 'galvezsh/Kinobu', private: true },
+    repository: { name: 'galvezsh/Kinobu' },
     links: [],
     cover: { drawn: 'kinobu' },
     gallery: [],

@@ -7,7 +7,7 @@ export default {
         why: 'Por qué',
         blocks: 'Qué hace',
         spytower: 'SpyTower',
-        status: 'Estado'
+        status: "Estado"
     },
     titles: {
         why: 'Por qué OMVE y no otra cosa',
@@ -40,6 +40,6 @@ export default {
             ]
         ],
         spytower: 'Un plugin propio para OpenMediaVault: una página que **vigila el servidor** (discos, pools, contenedores, máquinas virtuales, CPU y red), avisa por correo cuando algo va mal y cuando se resuelve, y está en seis idiomas. Hecho con HTML, CSS y JavaScript sin dependencias, como esta web.',
-        status: 'Los siete bloques están probados de principio a fin en una máquina virtual, incluida una instalación completa desde cero. Queda la última revisión antes de la **versión 1.0**, cuando se publicará el repositorio.'
+        status: "Los siete bloques están probados de principio a fin en una máquina virtual, incluida una instalación completa desde cero, y el código ya está publicado en GitHub."
     }
 };

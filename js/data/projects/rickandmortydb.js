@@ -20,7 +20,7 @@ export default {
     cover: { phones: [ 1, 3, 5 ].map( screenshotPath ) },
     gallery: [ 1, 2, 3, 4, 5, 6, 7, 8 ].map( screenNumber => ( { src: screenshotPath( screenNumber ), kind: 'phone' } ) ),
     article: [
-        { id: 'what', index: 'index.what', title: 'index.what', blocks: [ { text: 'content.what' } ] },
+        { id: 'what', index: 'index.what', title: 'index.what', blocks: [ { callout: 'demo' }, { text: 'content.what' } ] },
         { id: 'architecture', index: 'index.architecture', title: 'index.architecture', blocks: [ { text: 'content.architecture' } ] }
     ]
 };

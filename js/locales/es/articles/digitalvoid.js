@@ -11,16 +11,17 @@ export default {
     content: {
         idea: [
             "Quería una web que fuese mía de verdad: que pudiera entender línea a línea, que cargase al instante y que pudiera crecer sin depender de nadie. Por eso no usa React, ni Bootstrap, ni ningún framework: **solo lo que el navegador ya sabe hacer**.",
-            "Cada versión ha reescrito la anterior con lo aprendido. La 4.0 conserva el motor de la 3.0 y cambia la cara: una interfaz nueva, más moderna, y una web pensada como portfolio."
+            "Cada versión ha reescrito la anterior con lo aprendido. La 4.0 conserva el motor de la 3.0, reescrito para que cualquier persona pueda leerlo, y cambia la cara: una interfaz nueva, más moderna, y una web pensada como portfolio."
         ],
         engine: [
             "El motor cabe en unos pocos archivos de `js/core/`:",
             [
-                "**`h()`** crea cada elemento con `document.createElement`; el texto siempre entra como texto, nunca como HTML, así que nada puede inyectar código.",
-                "**Un store observable** guarda el idioma y el modo en el navegador (sin cookies) y avisa a quien lo necesite cuando cambian.",
-                "**Idiomas bajo demanda**: cada idioma es un archivo que solo se descarga si se usa, y el artículo de cada proyecto se carga solo en su página.",
-                "**Temas de siete colores**: pasar a modo claro u oscuro solo reescribe unas variables CSS, sin volver a pintar la página.",
-                "**Componentes como funciones** `(ctx) => Node`: la tarjeta de proyecto, la línea de tiempo o el visor de imágenes se escriben una vez y se reutilizan en todas las páginas."
+                "**`createElement()`** (`dom.js`) crea cada elemento con `document.createElement`; el texto siempre entra como texto, nunca como HTML, así que nada puede inyectar código.",
+                "**Un store observable** (`store.js`) guarda el idioma y el modo en el navegador (sin cookies) y avisa a quien lo necesite cuando cambian.",
+                "**Idiomas bajo demanda** (`i18n.js`): cada idioma es un archivo que solo se descarga si se usa, el artículo de cada proyecto se carga solo en su página y los componentes leen los textos con `translate( 'clave' )`.",
+                "**Temas de siete colores** (`theme.js`): pasar a modo claro u oscuro solo reescribe unas variables CSS, sin volver a pintar la página.",
+                "**Componentes como funciones** `createX( context )`: `createProjectCard`, `createTimeline` u `openPictureViewer` se escriben una vez y se reutilizan en todas las páginas; el `context` les da los textos, las preferencias y los avisos.",
+                "**Código para personas**: nombres que dicen lo que hacen, funciones pequeñas y bloques separados, con el mismo estilo de la 2.x. La guía `GUIDE.md` del repositorio explica cómo funciona todo por dentro."
             ]
         ],
         efficient: [
@@ -33,7 +34,7 @@ export default {
         v4: {
             name: "Digital Void",
             date: "Noviembre 2026 - Actualidad",
-            content: "Rediseño completo de la interfaz y la web convertida en portfolio: proyectos con filtros y ficha propia, espacio para los datos de GitHub, trayectoria en su propia página, visor de imágenes y ventanas nativas. El motor de la 3.0 se mantiene."
+            content: "Rediseño completo de la interfaz y la web convertida en portfolio: proyectos con filtros y ficha propia, espacio para los datos de GitHub, experiencia en el inicio, página de contacto, inglés, visor de imágenes y ventanas nativas. El motor de la 3.0 se mantiene, reescrito para que se lea fácilmente."
         },
         v3: {
             name: "Vacío Digital",
