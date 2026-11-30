@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="Onest, system-ui, sans-serif">
+  <rect width="720" height="300" rx="18" fill="#16161D"/>
+  <text x="180" y="44" fill="#FFFFFF" font-size="22" font-weight="700" text-anchor="middle">CMR</text>
+  <text x="180" y="68" fill="#9A9AA6" font-size="14" text-anchor="middle">tracks apart</text>
+  <g fill="#7878C8">
+    <rect x="70" y="100" width="220" height="26" rx="6"/>
+    <rect x="70" y="140" width="220" height="26" rx="6"/>
+    <rect x="70" y="180" width="220" height="26" rx="6"/>
+  </g>
+  <rect x="70" y="140" width="220" height="26" rx="6" fill="none" stroke="#D5D5A0" stroke-width="3"/>
+  <text x="180" y="250" fill="#E0E0E0" font-size="15" text-anchor="middle">Changing a track: only that one is written</text>
+  <line x1="360" y1="40" x2="360" y2="260" stroke="#2c2c36" stroke-width="2"/>
+  <text x="540" y="44" fill="#FFFFFF" font-size="22" font-weight="700" text-anchor="middle">SMR</text>
+  <text x="540" y="68" fill="#9A9AA6" font-size="14" text-anchor="middle">overlapping tracks, like roof tiles</text>
+  <g fill="#7878C8" stroke="#16161D" stroke-width="2">
+    <rect x="430" y="100" width="220" height="30" rx="6"/>
+    <rect x="430" y="122" width="220" height="30" rx="6" fill="#D5D5A0"/>
+    <rect x="430" y="144" width="220" height="30" rx="6" fill="#D5D5A0"/>
+    <rect x="430" y="166" width="220" height="30" rx="6" fill="#D5D5A0"/>
+    <rect x="430" y="188" width="220" height="20" rx="6"/>
+  </g>
+  <text x="540" y="250" fill="#E0E0E0" font-size="15" text-anchor="middle">Changing a track: its neighbours are rewritten too</text>
+</svg>

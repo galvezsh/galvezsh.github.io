@@ -1,25 +1,39 @@
 'use strict';
 
-import { h, paragraphs, rich } from '../core/dom.js';
-import { heading, pill, pills } from './ui.js';
+import { createElement } from '../core/dom.js';
+import { createParagraphs } from './ui.js';
 
 /**
- * A titled timeline (experience, education, certifications, documents, version history).
+ * Creates a vertical timeline: a line with a dot per entry, where the newest one glows.
  *
- * @param {object} options
- * @param {string} options.title The heading.
- * @param {string} options.icon The heading's icon.
- * @param {Array<{date: string, title: string, content: string|Array, link?: string, linkText?: string, linkIcon?: string}>} options.items
- *   The entries, newest first.
- * @returns {HTMLElement[]} The heading and the timeline.
+ * @param {Array<object>} entries - The entries, newest first. Each one has a `title` and,
+ *   optionally, `date`, `place` (a company or a place, shown before the date), `text`, `status`
+ *   (`latest` makes its dot glow), `tag` (a label next to the title) and `extra` (anything else
+ *   to show at the end, such as a "see more" or a picture).
+ * @returns {HTMLElement} The list.
  */
-export default function timeline({ title, icon, items }) {
-    return [
-        heading(icon, title),
-        h('ol', { class: 'timeline' }, items.map(item => h('li', { class: 'timeline-item reveal' },
-            h('h4', null, item.date),
-            h('h3', null, rich(item.title)),
-            paragraphs(item.content, { className: 'm0' }),
-            item.link && pills(pill({ label: item.linkText, href: item.link, icon: item.linkIcon ?? 'link' })))))
-    ];
+export default function createTimeline( entries ) {
+    const items = entries.map( entry => {
+        const heading = createElement( 'div', { class: 'timeline__head' },
+            createElement( 'h3', null, entry.title ),
+            entry.tag && createElement( 'span', { class: 'tag' }, entry.tag )
+        );
+
+        const hasDetails = entry.date || entry.place;
+        const details = hasDetails && createElement( 'p', { class: 'timeline__meta' },
+            entry.place && createElement( 'span', { class: 'timeline__place' }, entry.place ),
+            entry.date && createElement( 'span', { class: 'timeline__date' }, entry.date )
+        );
+
+        const text = entry.text && createElement( 'div', { class: 'timeline__text' }, createParagraphs( entry.text ) );
+
+        return createElement( 'li', { class: [ 'timeline__item', 'reveal', entry.status && `timeline__item--${ entry.status }` ] },
+            heading,
+            details,
+            text,
+            entry.extra
+        );
+    } );
+
+    return createElement( 'ol', { class: 'timeline' }, items );
 }

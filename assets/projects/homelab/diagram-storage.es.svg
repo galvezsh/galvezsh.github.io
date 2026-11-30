@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="Onest, system-ui, sans-serif">
+  <rect width="720" height="300" rx="18" fill="#16161D"/>
+  <text x="360" y="42" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle">Tres grupos de discos, cada uno para una cosa</text>
+  <g font-size="15" text-anchor="middle">
+    <rect x="30" y="70" width="210" height="190" rx="14" fill="#1f1f29" stroke="#7878C8" stroke-width="2"/>
+    <text x="135" y="104" fill="#D5D5A0" font-weight="700">4 discos duros</text>
+    <text x="135" y="128" fill="#9A9AA6" font-size="13">4 × 4 TB, dos espejos</text>
+    <text x="135" y="172" fill="#FFFFFF" font-weight="600">Películas, series,</text>
+    <text x="135" y="194" fill="#FFFFFF" font-weight="600">copias de seguridad</text>
+    <text x="135" y="238" fill="#9A9AA6" font-size="13">mucho espacio, barato</text>
+    <rect x="255" y="70" width="210" height="190" rx="14" fill="#1f1f29" stroke="#7878C8" stroke-width="2"/>
+    <text x="360" y="104" fill="#D5D5A0" font-weight="700">2 SSD SATA</text>
+    <text x="360" y="128" fill="#9A9AA6" font-size="13">2 × 2 TB, en espejo</text>
+    <text x="360" y="172" fill="#FFFFFF" font-weight="600">Carpetas personales</text>
+    <text x="360" y="194" fill="#FFFFFF" font-weight="600">de cada usuario</text>
+    <text x="360" y="238" fill="#9A9AA6" font-size="13">archivos pequeños, rápido</text>
+    <rect x="480" y="70" width="210" height="190" rx="14" fill="#1f1f29" stroke="#7878C8" stroke-width="2"/>
+    <text x="585" y="104" fill="#D5D5A0" font-weight="700">2 SSD NVMe</text>
+    <text x="585" y="128" fill="#9A9AA6" font-size="13">2 × 1 TB, en espejo</text>
+    <text x="585" y="172" fill="#FFFFFF" font-weight="600">Máquinas virtuales</text>
+    <text x="585" y="194" fill="#FFFFFF" font-weight="600">y servicios Docker</text>
+    <text x="585" y="238" fill="#9A9AA6" font-size="13">lo más rápido</text>
+  </g>
+  <text x="360" y="286" fill="#E0E0E0" font-size="14" text-anchor="middle">Todo duplicado: si un disco falla, el servidor sigue funcionando</text>
+</svg>

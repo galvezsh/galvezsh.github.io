@@ -1,56 +1,105 @@
 'use strict';
 
-import { h } from '../core/dom.js';
+import { createElement } from '../core/dom.js';
 import { languages } from '../core/i18n.js';
-import icon from './icon.js';
+import createIcon from './icon.js';
+import createLogo from './logo.js';
+import createLanguageMenu from './languageMenu.js';
 
 /**
- * The top bar of every page: the light/dark switch, the navigation and the language button, which
- * opens a window with every language.
+ * Creates the top bar: the brand, the site's pages, the light/dark switch, the language menu and,
+ * on narrow screens, a button that opens the pages.
  *
- * @param {object} ctx The app context.
- * @param {string} current The id of the current page in `site.nav` (it is shown as active).
- * @returns {HTMLElement[]} The skip link and the header.
+ * @param {object} context - The app context.
+ * @returns {HTMLElement[]} The "skip to content" link and the header.
  */
-export default function header(ctx, current) {
-    const { t, site } = ctx;
+export default function createHeader( context ) {
+    const { translate, site } = context;
+    const currentPage = document.body.dataset.page;
 
-    const modeButton = h('button', {
-        class: 'header__button', type: 'button',
-        onClick: () => ctx.set({ mode: ctx.state().scheme === 'dark' ? 'light' : 'dark' })
-    });
-    ctx.watch(state => {
-        const toLight = state.scheme === 'dark';
-        modeButton.replaceChildren(icon(toLight ? 'sun' : 'moon'));
-        modeButton.setAttribute('aria-label', t(toLight ? 'header.toLight' : 'header.toDark'));
-        modeButton.title = modeButton.getAttribute('aria-label');
-    });
+    // Brand: logo and name, linking to the home page
+    const brand = createElement( 'a', { class: 'brand', href: '/', 'aria-label': translate( 'header.homeLabel', { name: site.name } ) },
+        createLogo( { className: 'brand__logo' } ),
+        createElement( 'span', { class: 'brand__name' }, site.name )
+    );
 
-    const languageList = () => h('div', { class: 'languages' }, Object.entries(languages).map(([code, language]) =>
-        h('button', {
-            class: ['languages__item', code === t.code && 'languages__item--current'], type: 'button', lang: code,
-            'aria-current': code === t.code ? 'true' : null,
-            onClick: () => {
-                ctx.modal.close();
-                ctx.set({ locale: code });
-            }
-        }, language.name)));
+    // The site's pages; the current one is marked
+    const pageLinks = site.navigation.map( page => createElement( 'a', {
+        href: page.href,
+        'aria-current': page.page === currentPage ? 'page' : null
+    }, translate( `header.${ page.id }` ) ) );
 
-    const languageButton = h('button', {
-        class: 'header__button', type: 'button',
-        'aria-label': t('header.language'), title: t('header.language'),
-        onClick: () => ctx.modal.info(t('header.language'), languageList())
-    }, icon('language'));
+    const navigation = createElement( 'nav', { class: 'site-nav', id: 'site-nav', 'aria-label': translate( 'header.nav' ) }, pageLinks );
 
-    return [
-        h('a', { class: 'skip-link', href: '#content' }, t('header.skip')),
-        h('header', { class: 'header' },
-            modeButton,
-            h('nav', { 'aria-label': t('header.nav') }, site.nav.map(item => h('a', {
-                href: item.href,
-                class: item.id === current ? 'active' : null,
-                'aria-current': item.id === current ? 'page' : null
-            }, t(`header.${item.id}`)))),
-            languageButton)
-    ];
+    // Buttons on the right
+    const actions = createElement( 'div', { class: 'site-header__actions' },
+        createModeButton( context ),
+        Object.keys( languages ).length > 1 && createLanguageMenu( context ),
+        createMenuButton( context, navigation )
+    );
+
+    const header = createElement( 'header', { class: 'site-header' },
+        createElement( 'div', { class: 'container site-header__inner' }, brand, navigation, actions )
+    );
+
+    const skipLink = createElement( 'a', { class: 'skip-link', href: '#main' }, translate( 'header.skip' ) );
+
+    return [ skipLink, header ];
+}
+
+/**
+ * Creates the button that switches between light and dark mode. Its icon shows the mode it
+ * switches to (a sun while dark, a moon while light).
+ *
+ * @param {object} context - The app context.
+ * @returns {HTMLButtonElement} The button.
+ */
+function createModeButton( context ) {
+    const { translate } = context;
+
+    const modeButton = createElement( 'button', {
+        class: 'icon-button',
+        type: 'button',
+        onClick: () => {
+            const isDark = context.getState().scheme === 'dark';
+            context.setState( { mode: isDark ? 'light' : 'dark' } );
+        }
+    } );
+
+    // Keep the icon and the label in step with the mode
+    context.watchState( state => {
+        const switchesToLight = state.scheme === 'dark';
+        const label = translate( switchesToLight ? 'header.toLight' : 'header.toDark' );
+
+        modeButton.replaceChildren( createIcon( switchesToLight ? 'sun' : 'moon' ) );
+        modeButton.setAttribute( 'aria-label', label );
+        modeButton.title = label;
+    } );
+
+    return modeButton;
+}
+
+/**
+ * Creates the menu button shown on narrow screens: it opens and closes the site's pages.
+ *
+ * @param {object} context - The app context.
+ * @param {HTMLElement} navigation - The navigation it opens.
+ * @returns {HTMLButtonElement} The button.
+ */
+function createMenuButton( context, navigation ) {
+    const menuButton = createElement( 'button', {
+        class: 'icon-button site-header__menu',
+        type: 'button',
+        'aria-controls': 'site-nav',
+        'aria-expanded': 'false',
+        'aria-label': context.translate( 'header.menu' ),
+        onClick: () => {
+            const isOpen = navigation.classList.toggle( 'site-nav--open' );
+
+            menuButton.setAttribute( 'aria-expanded', String( isOpen ) );
+            menuButton.replaceChildren( createIcon( isOpen ? 'close' : 'menu' ) );
+        }
+    }, createIcon( 'menu' ) );
+
+    return menuButton;
 }

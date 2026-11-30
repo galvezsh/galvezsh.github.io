@@ -1,0 +1,36 @@
+/* The tech stack (js/sections/stack.js) */
+.stack {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 18px;
+}
+
+.stack__group {
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface-soft);
+}
+.stack__title { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; font-size: 1rem; }
+.stack__title .icon { color: var(--accent); }
+
+.stack__items { display: flex; flex-wrap: wrap; gap: 8px; }
+.stack__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.88rem;
+    transition: border-color var(--ease), transform var(--ease);
+}
+.stack__item:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); transform: translateY(-1px); }
+.stack__item img { width: 20px; height: 20px; }
+
+/* Wide screens: the first group (the longest) gets more room, so the three end up similar in height */
+@media (min-width: 1000px) {
+    .stack { grid-template-columns: 1.6fr 1fr 1fr; }
+}

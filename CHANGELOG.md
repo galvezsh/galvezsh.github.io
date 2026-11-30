@@ -1,7 +1,42 @@
 # Changelog
 
-The changes to DigitalVoid. The versions before 3.0 are described on the site itself, in
-*About → Version history*.
+The changes to DigitalVoid. The versions before 3.0 are described on the site itself, in the
+Digital Void project's version history (`/projects/?id=digitalvoid`).
+
+## [4.0.0] — 2026-11-30
+
+A new interface and a new purpose: the personal website becomes a portfolio. The 3.0 engine stays,
+rewritten so a person can read it. 3.0 stays in the `v3.0` branch.
+
+### Added
+
+- **Projects**: a page with every project, a search box and filters by category, technology and
+  status, kept in the address so a filtered list can be shared. Each project has its own page:
+  summary, GitHub data, technologies, pictures, its article and, for this website, the version
+  history. Projects: Kinobu, OMVE, Digital Void, the home server guide and Rick and Morty DB.
+- **Home page** in order of importance: introduction with quick facts and a terminal that types
+  itself, work experience with companies, featured projects, stack and knowledge, education and
+  certifications.
+- **Contact page**: email with a copy button, profiles, CVs, what I am open to, strengths and soft
+  skills.
+- **English** next to Spanish, with a language menu; each project's article is downloaded only on
+  its page.
+- **Picture viewer** and native dialogs; drawn covers for projects without pictures.
+- `GUIDE.md`: how the website works inside.
+- Redirects from the old addresses (`/home/`, `/about/`, `/documents/…`); the CVs and certificates
+  stay at their old address too.
+
+### Changed
+
+- **The whole interface**: new header, footer, cards, timelines and colours over the Void palette.
+- **The home server guide**, rewritten shorter and plainer, with its own diagrams instead of
+  third-party pictures.
+- **The code**: descriptive names, small functions and blocks, in the style of 2.x.
+
+### Removed
+
+- The *About* page (its version history moved to the Digital Void project) and the *Documents*
+  page (its documents became projects).
 
 ## [3.0.0] — 2026-11-22
 

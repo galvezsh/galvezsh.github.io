@@ -1,36 +1,41 @@
 'use strict';
 
 /**
- * Facts about the site and its author, kept in one place (in 2.x they lived inside `engine.js`).
+ * Facts about the site and its author, kept in one place. `name` is the site's brand: changing it
+ * here changes it everywhere (header, footer, titles).
  */
 const github = 'https://github.com/galvezsh';
 
 export const site = {
-    version: 'v3.0.0 (2026.11.22)',
-    developers: 'Alberto Gálvez (galvezsh)',
+    name: 'Digital Void',
+    version: '4.0.0',
+    author: 'Alberto Gálvez',
+    handle: 'agalvezsh',
     storageKey: 'digitalvoid',
 
-    /** The navigation bar: the label is `header.<id>`. */
-    nav: [
-        { id: 'home', href: '/home/' },
-        { id: 'documents', href: '/documents/' },
-        { id: 'about', href: '/about/' }
-    ],
-
-    /** The footer's social links (Discord had no address in 2.x, so it is left out). */
-    social: [
-        { icon: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@agalvezsh' },
-        { icon: 'twitch', label: 'Twitch', href: 'https://www.twitch.tv/galvezsh' },
-        { icon: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/agalvezsh/' },
-        { icon: 'github', label: 'GitHub', href: github },
-        { icon: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/alberto-galvez-gandullo/' }
+    /** The navigation bar: the label is `header.<id>`; `page` matches `<body data-page>`. */
+    navigation: [
+        { id: 'home', href: '/', page: 'home' },
+        { id: 'projects', href: '/projects/', page: 'projects' },
+        { id: 'contact', href: '/contact/', page: 'contact' }
     ],
 
     links: {
         github,
         linkedin: 'https://www.linkedin.com/in/alberto-galvez-gandullo/',
         email: 'mailto:agalvezsh@gmail.com',
-        cvMultiplatform: '/resources/documents/cv_multiplatform.pdf',
-        cvBackend: '/resources/documents/cv_backend.pdf'
-    }
+        youtube: 'https://www.youtube.com/@agalvezsh',
+        twitch: 'https://www.twitch.tv/galvezsh',
+        instagram: 'https://www.instagram.com/agalvezsh/',
+        repository: `${github}/galvezsh.github.io`
+    },
+
+    /** The footer's social links (`linkKey` is the address's name in `links`). */
+    social: [
+        { icon: 'github', label: 'GitHub', linkKey: 'github' },
+        { icon: 'linkedin', label: 'LinkedIn', linkKey: 'linkedin' },
+        { icon: 'youtube', label: 'YouTube', linkKey: 'youtube' },
+        { icon: 'twitch', label: 'Twitch', linkKey: 'twitch' },
+        { icon: 'instagram', label: 'Instagram', linkKey: 'instagram' }
+    ]
 };

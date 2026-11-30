@@ -1,12 +1,12 @@
 'use strict';
 
-import { s } from '../core/dom.js';
+import { createSvgElement } from '../core/dom.js';
 
 /**
- * The site's icons, drawn here so nothing is loaded from another site (2.x used Font Awesome).
+ * The site's icons, drawn here so nothing is loaded from another site.
  *
- * `ICONS` are 24×24 strokes in `currentColor`: each entry is a list of SVG path `d` strings or
- * `[tag, attributes]` pairs. `BRANDS` are filled logos from Simple Icons (CC0, simpleicons.org).
+ * `ICONS` are 24×24 line drawings in the text's colour: each entry is a list of SVG path `d`
+ * strings or `[tag, attributes]` pairs. `BRANDS` are filled logos from Simple Icons (CC0, simpleicons.org).
  * @type {Record<string, Array<string|[string, object]>>}
  */
 const ICONS = {
@@ -35,7 +35,41 @@ const ICONS = {
     close: ['M6 6l12 12M18 6L6 18'],
     info: [['circle', { cx: 12, cy: 12, r: 9.5 }], 'M12 11v5.5M12 7.6v.1'],
     warning: ['M12 3.5L2.5 20h19z', 'M12 10v4.5M12 17.4v.1'],
-    error: [['circle', { cx: 12, cy: 12, r: 9.5 }], 'M9 9l6 6M15 9l-6 6']
+    error: [['circle', { cx: 12, cy: 12, r: 9.5 }], 'M9 9l6 6M15 9l-6 6'],
+    check: ['M20 6 9 17l-5-5'],
+    arrow: ['M5 12h14M13 6l6 6-6 6'],
+    arrowLeft: ['M19 12H5M11 6l-6 6 6 6'],
+    chevronLeft: ['M15 6l-6 6 6 6'],
+    chevronRight: ['M9 6l6 6-6 6'],
+    chevronDown: ['M6 9l6 6 6-6'],
+    external: ['M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'],
+    terminal: ['M4 17l6-5-6-5M12 19h8'],
+    sparkles: ['M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z', 'M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z'],
+    shield: ['M12 2.5l7.5 3v6c0 4.7-3.2 8.6-7.5 10-4.3-1.4-7.5-5.3-7.5-10v-6z', 'M8.8 12l2.2 2.2 4.4-4.4'],
+    lock: [['rect', { x: 4.5, y: 10.5, width: 15, height: 10.5, rx: 2 }], 'M8 10.5V7a4 4 0 0 1 8 0v3.5M12 14.5v2.5'],
+    search: [['circle', { cx: 11, cy: 11, r: 7 }], 'M20.5 20.5l-4.6-4.6'],
+    filter: ['M3.5 5h17l-6.5 8v5.5l-4 2V13z'],
+    star: ['M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z'],
+    fork: [['circle', { cx: 6, cy: 5, r: 2.2 }], ['circle', { cx: 18, cy: 5, r: 2.2 }], ['circle', { cx: 12, cy: 19, r: 2.2 }], 'M6 7.2v1.3a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7.2M12 11.5v5.3'],
+    commit: [['circle', { cx: 12, cy: 12, r: 3.5 }], 'M2.5 12h6M15.5 12h6'],
+    clock: [['circle', { cx: 12, cy: 12, r: 9.5 }], 'M12 7v5l3 2'],
+    calendar: [['rect', { x: 3.5, y: 5, width: 17, height: 15.5, rx: 2 }], 'M3.5 10h17M8 3v4M16 3v4'],
+    folder: ['M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.5h8.4A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z'],
+    server: [['rect', { x: 3.5, y: 3.5, width: 17, height: 7, rx: 1.5 }], ['rect', { x: 3.5, y: 13.5, width: 17, height: 7, rx: 1.5 }], 'M7.5 7h.1M7.5 17h.1M11 7h5.5M11 17h5.5'],
+    cpu: [['rect', { x: 6, y: 6, width: 12, height: 12, rx: 1.5 }], ['rect', { x: 9.5, y: 9.5, width: 5, height: 5 }], 'M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5'],
+    layout: [['rect', { x: 3, y: 4, width: 18, height: 16, rx: 2 }], 'M3 9h18M9 9v11'],
+    image: [['rect', { x: 3, y: 4, width: 18, height: 16, rx: 2 }], ['circle', { cx: 9, cy: 9.5, r: 1.8 }], 'M21 16l-5.5-5.5L5 20'],
+    menu: ['M4 7h16M4 12h16M4 17h16'],
+    mapPin: ['M12 21.5s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z', ['circle', { cx: 12, cy: 9.5, r: 2.5 }]],
+    reset: ['M3.5 12a8.5 8.5 0 1 0 2.5-6', 'M3.5 3.5V8H8'],
+    grid: [['rect', { x: 3.5, y: 3.5, width: 7, height: 7, rx: 1.5 }], ['rect', { x: 13.5, y: 3.5, width: 7, height: 7, rx: 1.5 }], ['rect', { x: 3.5, y: 13.5, width: 7, height: 7, rx: 1.5 }], ['rect', { x: 13.5, y: 13.5, width: 7, height: 7, rx: 1.5 }]],
+    article: [['rect', { x: 4.5, y: 3, width: 15, height: 18, rx: 2 }], 'M8 8h8M8 12h8M8 16h5'],
+    mic: [['rect', { x: 9, y: 2.5, width: 6, height: 12, rx: 3 }], 'M18.5 11a6.5 6.5 0 0 1-13 0M12 17.5V21.5M8.5 21.5h7'],
+    map: ['M9 4L3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z', 'M9 4v13.5M15 6.5V20'],
+    leaf: ['M11 20.5C6.8 20.5 4 17.4 4 13.4 4 7.5 9 4 20.5 3.5 20 15 16.3 20.5 11 20.5z', 'M3.5 21c3.2-5.2 6.6-8.4 11-10.5'],
+    bell: ['M6 9a6 6 0 0 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15.5 6 9z', 'M10 20.5a2.2 2.2 0 0 0 4 0'],
+    copy: [['rect', { x: 9, y: 9, width: 12, height: 12, rx: 2 }], 'M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5'],
+    history: ['M3.5 12a8.5 8.5 0 1 0 2.5-6', 'M3.5 3.5V8H8', 'M12 7.5V12l3 2']
 };
 
 /** @type {Record<string, string>} */
@@ -55,27 +89,40 @@ const BRANDS = {
 /**
  * Creates an icon.
  *
- * @param {string} name A key of `ICONS` or `BRANDS`.
+ * @param {string} iconName - A key of `ICONS` or `BRANDS`.
  * @param {object} [options]
- * @param {string} [options.label] A text for screen readers; without it the icon is decorative.
- * @returns {SVGElement} The icon, sized by CSS (`.icon`: 1em, like the text around it).
+ * @param {number} [options.size] - Width and height in pixels (CSS can change it).
+ * @param {string} [options.label] - A text for screen readers; without it the icon is decorative.
+ * @returns {SVGElement} The icon.
  */
-export default function icon(name, { label } = {}) {
-    const brand = BRANDS[name];
-    const shapes = brand ? [brand] : ICONS[name];
-    if (!shapes) console.warn(`[icon] Unknown icon: ${name}`);
+export default function createIcon( iconName, { size = 20, label } = {} ) {
+    const brandPath = BRANDS[ iconName ];
+    const shapes = brandPath ? [ brandPath ] : ICONS[ iconName ];
 
-    const paint = brand
+    if ( !shapes ) {
+        console.warn( `[icon] Unknown icon: ${ iconName }` );
+    }
+
+    // Brand logos are filled shapes; the other icons are drawn with lines
+    const paint = brandPath
         ? { fill: 'currentColor' }
-        : { fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+        : { fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
 
-    return s('svg', {
-        class: ['icon', brand && 'icon--brand'],
+    const shapeElements = ( shapes ?? [] ).map( shape => {
+        const isPath = typeof shape === 'string';
+
+        return isPath ? createSvgElement( 'path', { d: shape } ) : createSvgElement( shape[ 0 ], shape[ 1 ] );
+    } );
+
+    return createSvgElement( 'svg', {
+        class: [ 'icon', brandPath && 'icon--brand' ],
         viewBox: '0 0 24 24',
+        width: size,
+        height: size,
         ...paint,
         role: label ? 'img' : null,
         'aria-label': label ?? null,
         'aria-hidden': label ? null : 'true',
         focusable: 'false'
-    }, (shapes ?? []).map(shape => (typeof shape === 'string' ? s('path', { d: shape }) : s(shape[0], shape[1]))));
+    }, shapeElements );
 }

@@ -1,8 +1,19 @@
 /*
- * Entry stylesheet of every page: the order matters (tokens, base, components, pages).
- * Every colour comes from the variables in tokens.css.
+ * Entry stylesheet: the order matters (tokens, base, layout, then components).
+ * Every colour comes from the variables in tokens.css, which js/core/theme.js rewrites.
  */
 @import url('./tokens.css');
 @import url('./base.css');
-@import url('./components.css');
-@import url('./pages.css');
+@import url('./layout.css');
+@import url('./components/ui.css');
+@import url('./components/header.css');
+@import url('./components/footer.css');
+@import url('./components/hero.css');
+@import url('./components/stack.css');
+@import url('./components/career.css');
+@import url('./components/contact.css');
+@import url('./components/projects.css');
+@import url('./components/kinobu-cover.css');
+@import url('./components/project.css');
+@import url('./components/timeline.css');
+@import url('./components/dialog.css');

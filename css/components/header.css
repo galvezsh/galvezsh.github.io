@@ -1,0 +1,110 @@
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg) 72%, transparent);
+    backdrop-filter: blur(14px) saturate(1.3);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+}
+
+.site-header__inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: var(--header);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--title);
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+}
+.brand:hover { color: var(--title); }
+.brand__logo { width: 30px; height: 30px; }
+
+.site-nav {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+}
+.site-nav a {
+    padding: 8px 12px;
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 0.93rem;
+    font-weight: 500;
+}
+.site-nav a:hover { background: var(--accent-soft); color: var(--title); }
+.site-nav a[aria-current="page"] { background: var(--accent-soft); color: var(--title); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent); }
+
+.site-header__actions { display: flex; gap: 8px; margin-left: auto; }
+.site-nav + .site-header__actions { margin-left: 0; }
+
+.site-header__menu { display: none; }
+
+/* Narrow screens: the pages fold into a panel under the bar */
+@media (max-width: 720px) {
+    .site-header__menu { display: inline-flex; }
+    .site-nav { display: none; }
+    .site-nav + .site-header__actions { margin-left: auto; }
+    .site-nav--open {
+        position: absolute;
+        top: var(--header);
+        left: 0; right: 0;
+        display: grid;
+        gap: 4px;
+        padding: 12px var(--gutter) 18px;
+        border-bottom: 1px solid var(--border);
+        background: color-mix(in srgb, var(--bg) 94%, transparent);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        animation: menu-in 150ms ease-out;
+    }
+    .site-nav--open a { padding: 12px 14px; border-radius: var(--radius-small); font-size: 1rem; }
+}
+
+/* Language menu (js/components/languageMenu.js), shown when there is more than one language */
+.menu-wrap { position: relative; }
+
+.menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 30;
+    display: grid;
+    min-width: 200px;
+    padding: 6px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-small);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    animation: menu-in 150ms ease-out;
+}
+.menu[hidden] { display: none; }
+
+.menu__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+}
+.menu__item:hover, .menu__item:focus-visible { background: var(--accent-soft); color: var(--title); outline: none; }
+.menu__item[aria-current="true"] { color: var(--accent); font-weight: 650; }
+.menu__code { color: var(--muted); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; }
+
+@keyframes menu-in {
+    from { opacity: 0; transform: translateY(-4px); }
+}

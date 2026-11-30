@@ -1,17 +1,25 @@
 'use strict';
 
 import App from './core/app.js';
-import home from './pages/home.js';
-import about from './pages/about.js';
-import documents from './pages/documents.js';
-import documentPage from './pages/document.js';
-import notFound from './pages/notFound.js';
+import homePage from './pages/home.js';
+import projectsPage from './pages/projects.js';
+import contactPage from './pages/contact.js';
+import notFoundPage from './pages/notFound.js';
 
 /**
- * Entry point of every page: `<body data-page="...">` names the page to render in `#app`
- * (a document page also has `data-doc="<id>"`).
+ * Entry point of every page: `<body data-page="...">` in the HTML names the page to draw in
+ * `<div id="app">`.
  */
-const pages = { home, about, documents, document: documentPage, notFound };
-const root = window.document.getElementById('app');
+const pages = {
+    home: homePage,
+    projects: projectsPage,
+    contact: contactPage,
+    notFound: notFoundPage
+};
 
-new App({ root, page: pages[window.document.body.dataset.page] ?? notFound });
+const pageName = document.body.dataset.page;
+
+new App( {
+    rootElement: document.getElementById( 'app' ),
+    page: pages[ pageName ] ?? notFoundPage
+} );

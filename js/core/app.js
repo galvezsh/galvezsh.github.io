@@ -1,146 +1,220 @@
 'use strict';
 
 import { createStore } from './store.js';
-import { createTranslator, detectLocale, languages } from './i18n.js';
-import { applyMode, modes, onSystemSchemeChange } from './theme.js';
-import { observeReveals } from './reveal.js';
+import { createTranslator, detectLanguage, languages } from './i18n.js';
+import { applyTheme, findTheme, modes, onSystemSchemeChange } from './theme.js';
+import { revealOnScroll } from './reveal.js';
 import { createToaster } from '../components/toast.js';
-import { createModal } from '../components/modal.js';
-import { showVoid } from '../components/void.js';
+import { themes, defaultThemeId } from '../data/themes.js';
 import { site } from '../data/site.js';
 
 /**
- * The engine: holds the state (language, mode, first visit), renders a page and keeps it in sync.
+ * The engine: it keeps the visitor's choices (language, mode, theme), draws the page and keeps it
+ * up to date.
  *
- * A page is `{ title(t), render(ctx) }`; `render` returns the nodes to mount in `#app`. Changing the
- * language renders the page again (no reload); changing the mode only switches `data-scheme` on
- * `<html>`, and components that show the choice update themselves through `ctx.watch`.
+ * A page is an object with:
+ * - `title` and `description`: text keys, or functions `(context) => text`.
+ * - `extraTextFiles( urlParameters )` (optional): extra language files the page needs, such as a
+ *   project's article.
+ * - `render( context )`: returns the elements to show.
+ *
+ * Changing the language draws the page again (without reloading it). Changing the mode only
+ * rewrites the CSS colour variables, and the components that show the choice update themselves
+ * through `context.watchState`.
  */
 export default class App {
+
     /**
+     * Starts the engine and draws the page.
+     *
      * @param {object} options
-     * @param {HTMLElement} options.root The element the page is mounted in.
-     * @param {object} options.page The page to render.
+     * @param {HTMLElement} options.rootElement - The element the page is drawn in.
+     * @param {object} options.page - The page to draw.
      */
-    constructor({ root, page }) {
-        this.root = root;
+    constructor( { rootElement, page } ) {
+        this.rootElement = rootElement;
         this.page = page;
-        this.cleanups = [];
-        this.renderId = 0;
-        this.t = null;
+        this.urlParameters = new URLSearchParams( window.location.search );
+        this.cleanupFunctions = [];
+        this.renderCount = 0;
+        this.showToast = createToaster();
 
+        // The visitor's choices, saved in the browser
         this.store = createStore(
-            { locale: detectLocale(), mode: 'system', visited: false, scheme: 'dark' },
-            { storageKey: site.storageKey, persist: ['locale', 'mode', 'visited'], validate: App.validate }
+            { language: detectLanguage(), mode: 'system', theme: defaultThemeId, scheme: 'dark' },
+            { storageKey: site.storageKey, keysToSave: [ 'language', 'mode', 'theme' ], cleanSavedState: App.keepValidChoices }
         );
-        this.toast = createToaster(key => (this.t ? this.t(key) : key));
-        this.modal = createModal(key => (this.t ? this.t(key) : key));
+        this.store.setState( App.readChoicesFromUrl( this.urlParameters ) );
 
-        this.store.set(App.fromUrl());
-        this.applyLook();
-        onSystemSchemeChange(() => this.applyLook());
-        this.store.subscribe((state, changed) => {
-            if (changed.includes('mode')) this.applyLook();
-            if (changed.includes('locale')) this.render();
-        });
+        // Colours now, and again whenever the mode, the theme or the system's scheme changes
+        this.applyColours();
+        onSystemSchemeChange( () => this.applyColours() );
 
+        this.store.subscribe( ( state, changedKeys ) => {
+            if ( changedKeys.includes( 'mode' ) || changedKeys.includes( 'theme' ) ) {
+                this.applyColours();
+            }
+
+            if ( changedKeys.includes( 'language' ) ) {
+                this.render();
+            }
+        } );
+
+        // First drawing; the page stays hidden (CSS) until it is ready, so it never flashes
         this.render()
-            .catch(error => console.error('[app] The page could not be rendered:', error))
-            .finally(() => {
-                document.documentElement.dataset.ready = '';
-                // Transitions only from the second frame on: the first paint never animates
-                requestAnimationFrame(() => requestAnimationFrame(() => { document.documentElement.dataset.animate = ''; }));
-                this.firstVisit();
-            });
+            .catch( error => console.error( '[app] The page could not be drawn:', error ) )
+            .finally( () => this.markAsReady() );
     }
 
     /**
-     * Drops saved values this version does not know (a removed language, an old mode).
+     * Drops saved choices this version does not know (an old theme, a removed language).
      *
-     * @param {object} saved The saved state.
-     * @returns {object} Only the valid values.
+     * @param {object} savedChoices - The saved choices.
+     * @returns {object} Only the valid ones.
      */
-    static validate(saved) {
-        const valid = {};
-        if (saved.locale in languages) valid.locale = saved.locale;
-        if (modes.includes(saved.mode)) valid.mode = saved.mode;
-        if (typeof saved.visited === 'boolean') valid.visited = saved.visited;
-        return valid;
+    static keepValidChoices( savedChoices ) {
+        const validChoices = {};
+
+        if ( savedChoices.language in languages ) {
+            validChoices.language = savedChoices.language;
+        }
+
+        if ( modes.includes( savedChoices.mode ) ) {
+            validChoices.mode = savedChoices.mode;
+        }
+
+        if ( themes.some( theme => theme.id === savedChoices.theme ) ) {
+            validChoices.theme = savedChoices.theme;
+        }
+
+        return validChoices;
     }
 
     /**
-     * Reads a choice from the address, so a link can open the site in a given look:
-     * `?mode=light&lang=en`. Invalid values are ignored.
+     * Reads choices from the address, so a link can open the page in a given language or mode:
+     * `?lang=en&mode=light`. Invalid values are ignored.
      *
-     * @returns {object} The valid values found.
+     * @param {URLSearchParams} urlParameters - The address's parameters.
+     * @returns {object} The valid choices found.
      */
-    static fromUrl() {
-        const params = new URLSearchParams(window.location.search);
-        return App.validate({ mode: params.get('mode'), locale: params.get('lang') });
+    static readChoicesFromUrl( urlParameters ) {
+        return App.keepValidChoices( {
+            language: urlParameters.get( 'lang' ),
+            mode: urlParameters.get( 'mode' ),
+            theme: urlParameters.get( 'theme' )
+        } );
     }
 
-    /** Applies the chosen mode and records the scheme actually shown. */
-    applyLook() {
-        this.store.set({ scheme: applyMode(this.store.get().mode) });
+    /** Applies the chosen theme and mode, and remembers which scheme is shown. */
+    applyColours() {
+        const { theme, mode } = this.store.getState();
+        const scheme = applyTheme( theme, mode );
+
+        this.store.setState( { scheme } );
     }
 
-    /** "Welcome to the void": shown once, on the first visit. */
-    firstVisit() {
-        if (this.store.get().visited) return;
-        this.store.set({ visited: true });
-        showVoid();
+    /** Shows the page and turns on the CSS transitions (only after the first drawing). */
+    markAsReady() {
+        document.documentElement.dataset.ready = '';
+
+        requestAnimationFrame( () => {
+            document.documentElement.dataset.animate = '';
+        } );
     }
 
     /**
-     * What every component receives.
+     * Builds the object every component receives.
      *
-     * @param {Function} t The translator.
-     * @returns {object} `t`, `site`, `state()`, `set(patch)`, `watch(listener)`, `toast`, `modal` and `reset()`.
+     * @param {Function} translate - The translation function.
+     * @returns {object} The context.
      */
-    context(t) {
+    createContext( translate ) {
         return {
-            t,
+            translate,
             site,
-            state: () => this.store.get(),
-            set: patch => this.store.set(patch),
-            toast: this.toast,
-            modal: this.modal,
+            urlParameters: this.urlParameters,
 
-            /** Forgets the visitor's choices and loads the page again, as on a first visit. */
-            reset: () => {
-                this.store.clear();
-                window.location.reload();
+            /** @returns {object} The current state (language, mode, theme, scheme). */
+            getState: () => this.store.getState(),
+
+            /** @param {object} changes - The choices to change. */
+            setState: changes => this.store.setState( changes ),
+
+            /** @returns {object} The current theme. */
+            getTheme: () => findTheme( this.store.getState().theme ),
+
+            /** @param {string} message - A short message to show for a few seconds. */
+            showToast: message => this.showToast( message ),
+
+            /**
+             * Runs a function now and after every change of the state, until the page is drawn again.
+             *
+             * @param {(state: object, changedKeys: string[]) => void} listener - The function.
+             */
+            watchState: listener => {
+                listener( this.store.getState(), [ '*' ] );
+                this.cleanupFunctions.push( this.store.subscribe( listener ) );
             },
 
             /**
-             * Runs a listener now and after every change, until the page renders again.
+             * Registers something to undo when the page is drawn again (a timer, a listener...).
              *
-             * @param {(state: object, changed: string[]) => void} listener The listener.
+             * @param {() => void} cleanupFunction - The function that undoes it.
              */
-            watch: listener => {
-                listener(this.store.get(), ['*']);
-                this.cleanups.push(this.store.subscribe(listener));
+            addCleanup: cleanupFunction => this.cleanupFunctions.push( cleanupFunction ),
+
+            /** Forgets the saved choices and reloads the page as on a first visit. */
+            resetPreferences: () => {
+                try {
+                    localStorage.removeItem( site.storageKey );
+                } catch {
+                    // Storage is blocked: nothing was saved.
+                }
+
+                window.location.reload();
             }
         };
     }
 
     /**
-     * Renders the page in the current language (loading it first if needed). When the language
-     * changes again while one is loading, only the last one is rendered.
+     * Draws the page in the current language (loading its texts first). If the language changes
+     * again while one is still loading, only the last one is drawn.
      *
      * @returns {Promise<void>} Resolves once the page is on screen.
      */
     async render() {
-        const renderId = ++this.renderId;
-        const t = await createTranslator(this.store.get().locale);
-        if (renderId !== this.renderId) return;
+        const thisRender = ++this.renderCount;
 
-        this.t = t;
-        for (const cleanup of this.cleanups.splice(0)) cleanup();
-        this.root.replaceChildren(...this.page.render(this.context(t)));
-        this.cleanups.push(observeReveals(this.root));
+        // Load the texts
+        const extraTextFiles = this.page.extraTextFiles?.( this.urlParameters ) ?? [];
+        const translate = await createTranslator( this.store.getState().language, extraTextFiles );
 
-        document.documentElement.lang = t.code;
-        document.title = `${t('site.name')}: ${this.page.title(t)}`;
+        if ( thisRender !== this.renderCount ) {
+            return;
+        }
+
+        // Undo what the previous drawing left running, then draw
+        for ( const cleanupFunction of this.cleanupFunctions.splice( 0 ) ) {
+            cleanupFunction();
+        }
+
+        const context = this.createContext( translate );
+        this.rootElement.replaceChildren( ...this.page.render( context ) );
+
+        // Language, title and description of the document
+        const resolveText = value => ( typeof value === 'function' ? value( context ) : translate( value ) );
+
+        document.documentElement.lang = translate.languageCode;
+        document.title = resolveText( this.page.title );
+        document.querySelector( 'meta[name="description"]' )
+            ?.setAttribute( 'content', resolveText( this.page.description ?? 'meta.description' ) );
+
+        // Animations on scroll, and the section named in the address (#contact...)
+        this.cleanupFunctions.push( revealOnScroll( this.rootElement ) );
+
+        if ( window.location.hash ) {
+            const targetId = decodeURIComponent( window.location.hash.slice( 1 ) );
+            document.getElementById( targetId )?.scrollIntoView();
+        }
     }
 }

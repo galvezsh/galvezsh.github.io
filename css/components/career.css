@@ -1,0 +1,74 @@
+/* The home page's career sections: facts, experience, education (js/sections/*.js) */
+.facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: clamp(36px, 5vw, 56px) 0 0;
+    animation: hero-in 900ms 200ms ease-out both;
+}
+.facts__item {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 2px;
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-small);
+    background: var(--surface-soft);
+}
+.facts dt { color: var(--muted); font-size: 0.9rem; }
+.facts dd { margin: 0; color: var(--title); font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 750; line-height: 1.1; }
+@media (max-width: 760px) {
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.experience { max-width: 820px; }
+
+.others {
+    margin-top: 32px;
+    padding: 18px 20px;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+}
+.others__title { margin-bottom: 10px; color: var(--muted); font-size: 0.95rem; }
+.others ul { display: grid; gap: 6px; }
+.others li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; font-size: 0.93rem; }
+.others__role { color: var(--text); }
+.others__meta { color: var(--muted); }
+
+.skills__knowledge { margin-top: 18px; }
+
+.education {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(32px, 5vw, 64px);
+}
+@media (max-width: 900px) {
+    .education { grid-template-columns: minmax(0, 1fr); }
+}
+.education__title { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; font-size: 1.2rem; }
+.education__title .icon { color: var(--accent); }
+
+.certs { display: grid; gap: 10px; }
+.certs__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+    background: var(--surface-soft);
+}
+.certs__item p { margin: 0; }
+.certs__name { color: var(--title); font-weight: 600; line-height: 1.35; }
+.certs__meta { color: var(--secondary); font-size: 0.86rem; }
+
+/* Contact */
+.cta__copy .eyebrow { margin-bottom: 8px; }
+.cta__links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 16px; }
+.cta__links a { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-weight: 500; }
+.cta__links a:hover { color: var(--accent); }
+.cta__actions { display: grid; gap: 10px; justify-items: stretch; }
+.cta__actions .button { justify-content: center; }
+.cta__label { margin: 8px 0 0; color: var(--muted); font-size: 0.85rem; text-align: center; }

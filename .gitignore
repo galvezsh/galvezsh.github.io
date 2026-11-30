@@ -1,2 +1,5 @@
-.vscode
+.vscode/
+.idea/
+.env
+*.log
 CONTEXT.md

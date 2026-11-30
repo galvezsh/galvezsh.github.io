@@ -1,0 +1,117 @@
+/* The contact page (js/pages/contact.js) */
+.contact__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(32px, 5vw, 64px);
+}
+.contact__copy { animation: hero-in 700ms ease-out both; }
+.contact__copy h1 { margin-bottom: 16px; }
+.contact__copy .lead { max-width: 620px; }
+
+.mail-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 560px;
+    margin-top: 28px;
+    padding: 16px 18px;
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+    border-radius: var(--radius);
+    background:
+        radial-gradient(ellipse 80% 140% at 0% 50%, var(--accent-soft), transparent 70%),
+        var(--surface-soft);
+}
+.mail-card__icon {
+    display: grid;
+    place-items: center;
+    width: 46px; height: 46px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--on-accent);
+}
+.mail-card__text { flex: 1; min-width: 0; }
+.mail-card__label { margin: 0; color: var(--muted); font-size: 0.85rem; }
+.mail-card__address {
+    display: block;
+    overflow: hidden;
+    color: var(--title);
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.mail-card__address:hover { color: var(--accent); }
+
+.channels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 560px;
+    margin-top: 12px;
+}
+.channel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+    background: var(--surface-soft);
+    color: var(--title);
+    transition: border-color var(--ease), transform var(--ease);
+}
+.channel:hover { border-color: var(--accent); color: var(--title); transform: translateY(-2px); }
+.channel > span { display: grid; flex: 1; min-width: 0; }
+.channel strong { color: var(--title); }
+.channel small { color: var(--muted); font-size: 0.82rem; }
+.channel > .icon:last-child { color: var(--muted); }
+.contact__copy .hero__actions { margin-top: 24px; }
+
+.open-to {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(24px, 3vw, 32px);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 6px);
+    background:
+        radial-gradient(ellipse 90% 70% at 100% 0%, var(--accent-soft), transparent 70%),
+        var(--surface-soft);
+    animation: hero-in 800ms 120ms ease-out both;
+}
+.open-to__logo { position: absolute; right: -40px; bottom: -40px; width: 170px; height: 170px; opacity: 0.12; pointer-events: none; }
+.open-to h2 { font-size: 1.5rem; margin-bottom: 6px; }
+.open-to > p { color: var(--muted); }
+.open-to ul { position: relative; display: grid; gap: 14px; margin-top: 18px; }
+.open-to li { display: flex; gap: 14px; align-items: flex-start; }
+.open-to li > span:last-child { display: grid; }
+.open-to strong { color: var(--title); }
+.open-to small { color: var(--muted); font-size: 0.9rem; }
+.open-to__icon {
+    display: grid;
+    place-items: center;
+    width: 38px; height: 38px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.strengths {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 18px;
+}
+
+.skills-cloud { display: flex; flex-wrap: wrap; gap: 10px; }
+.skills-cloud .chip { padding: 8px 14px; font-size: 0.92rem; }
+.skills-cloud .chip .icon { color: var(--accent); }
+
+@media (max-width: 900px) {
+    .contact__inner { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+    .channels { grid-template-columns: minmax(0, 1fr); }
+}

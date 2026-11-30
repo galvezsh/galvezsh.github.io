@@ -1,0 +1,128 @@
+/* The home page's opening (js/sections/hero.js) */
+.hero { position: relative; padding: clamp(40px, 7vw, 88px) 0 clamp(24px, 4vw, 48px); }
+
+.hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 80px);
+}
+
+.hero__copy { animation: hero-in 800ms ease-out both; }
+.hero__title { margin-bottom: 14px; }
+.hero__accent {
+    display: block;
+    background: linear-gradient(100deg, var(--accent), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.hero__role {
+    margin-bottom: 18px;
+    color: var(--title);
+    font-family: var(--font-mono);
+    font-size: clamp(0.92rem, 1.6vw, 1.05rem);
+    font-weight: 500;
+}
+.hero__lead { max-width: 600px; }
+
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+.hero__contacts { display: flex; gap: 10px; margin-top: 26px; }
+.hero__contacts .icon-button { width: 42px; height: 42px; padding: 0; }
+
+/* The portrait: the photo inside the void's rings */
+.hero__visual { display: grid; justify-items: center; gap: 22px; animation: hero-in 900ms 120ms ease-out both; }
+
+.portrait { position: relative; width: min(100%, 380px); aspect-ratio: 1; }
+.portrait__ring {
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    background: conic-gradient(from 210deg, var(--accent), var(--secondary), transparent 42%, var(--accent) 72%, transparent 86%, var(--accent));
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+    animation: spin 28s linear infinite;
+}
+.portrait::before {
+    content: "";
+    position: absolute;
+    inset: -42px;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+}
+.portrait__photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 6px solid var(--bg);
+    box-shadow: 0 0 0 1px var(--border-strong), var(--shadow);
+}
+
+.hero__terminal {
+    width: min(100%, 440px);
+    min-height: calc(2 * 1.6em + 16px);
+    margin: 0;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+    background: var(--surface-soft);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+}
+.hero__prompt { color: var(--accent); }
+.typewriter__cursor {
+    display: inline-block;
+    width: 0.55em; height: 1.05em;
+    margin-left: 4px;
+    vertical-align: -0.15em;
+    background: var(--secondary);
+    animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes hero-in { from { opacity: 0; transform: translateY(16px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 900px) {
+    .hero__inner { grid-template-columns: minmax(0, 1fr); }
+    .hero__visual { order: -1; }
+    .portrait { width: min(62vw, 260px); }
+}
+
+/* The closing call to action (js/sections/contact.js) */
+.cta {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 24px 36px;
+    padding: clamp(28px, 4vw, 44px);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) + 6px);
+    background:
+        radial-gradient(ellipse 60% 120% at 0% 50%, var(--accent-soft), transparent 70%),
+        var(--surface-soft);
+}
+.cta__logo { width: 84px; height: 84px; }
+.cta__copy h2 { margin-bottom: 8px; }
+.cta__copy .lead { margin: 0; }
+.cta__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 900px) {
+    .cta { grid-template-columns: minmax(0, 1fr); }
+    .cta__logo { width: 64px; height: 64px; }
+}
+
+/* The logo (js/components/logo.js), used everywhere */
+.logo { overflow: visible; }
+.logo__edge, .logo__orbit, .logo__horizon { fill: none; transition: stroke var(--ease); }
+.logo__edge { stroke: var(--title); }
+.logo__orbit { stroke: var(--muted); }
+.logo__horizon { stroke: var(--accent); filter: drop-shadow(0 0 3px var(--glow)); }
+.logo__core { fill: var(--bg); }
+.logo__spin { transform-origin: 50% 50%; transform-box: view-box; }
+.logo--spin .logo__spin { animation: spin 20s linear infinite; }
+.brand:hover .logo__spin { animation: spin 6s linear infinite; }
