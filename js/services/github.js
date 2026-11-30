@@ -22,7 +22,7 @@ import { site } from '../data/site.js';
 const API_ADDRESS = 'https://api.github.com';
 
 /** Where the answers are kept in the browser, and for how long they are trusted. */
-const CACHE_KEY = 'digitalvoid-github';
+export const CACHE_KEY = 'digitalvoid-github';
 const CACHE_LIFETIME = 60 * 60 * 1000;
 
 /** The live data: `{ listSavedAt, repositories: { name: data }, commits: { name: { count, savedAt } } }`. */

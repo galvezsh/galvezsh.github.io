@@ -1,12 +1,15 @@
-- [x] T1: Skeleton, engine (from Kinobu Web), assets copied from DigitalVoid 3.0 (AC9). Check: pages load, no console errors
+- [x] T1: Skeleton, engine (DigitalVoid 3.0's), assets copied from DigitalVoid 3.0 (AC9). Check: pages load, no console errors
 - [x] T2: Header, footer, preferences reset, mobile menu (AC6, AC10). Check: screenshots 1366 and 390 px
 - [x] T3: Home: hero, featured, stack, knowledge, contact (AC1). Check: screenshot
 - [x] T4: Projects data: 5 projects, catalog, sample GitHub data, ported articles (AC7, AC8). Check: `node tools/check-keys.mjs`
 - [x] T5: Project list with search, filters, order, count, empty state, address sync (AC2, AC3). Check: `/projects/?tech=html&sort=name`
 - [x] T6: Project page: hero, GitHub panel, techs, index, gallery + viewer, article, history, others; unknown id (AC4). Check: `?id=digitalvoid`, `?id=homelab` at 390 px, `?id=nope`
-- [x] T7: Journey page (AC5). Check: screenshot
-- [x] T8: The author's review: Kinobu Web out, Homelab guide simplified, new home layout, OMVE added
-- [ ] T9: Real covers for Kinobu and Kinobu Web; final name and domain
+- [x] T7: Journey page (AC5); later merged into the home page and dropped (author's review)
+- [x] T8: The author's review: Homelab guide simplified, new home layout, OMVE added
+- [x] T9: Covers: Kinobu's drawn desktop (with the real top bar), OMVE from its logos, Digital Void's 4.0 screenshot
+- [ ] T9b: Final name and domain
 - [x] T10: English locale (+ per-language diagrams)
 - [x] T11: Live GitHub data in the browser (`js/services/github.js`), with cache and snapshot (AC8)
-- [ ] T12: Redirects from the old URLs, then replace galvezsh.github.io (author's decision)
+- [x] T12a: Moved to galvezsh.github.io, branch `v4.0` (no redirects: author's decision)
+- [x] T13: Kinobu's page as its website, Notifier, phone overflow fix
+- [ ] T12b: Publish: merge `v4.0` → `dev` → `stable` (the author)

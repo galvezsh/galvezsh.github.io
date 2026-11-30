@@ -109,7 +109,8 @@
 .cta__logo { width: 84px; height: 84px; }
 .cta__copy h2 { margin-bottom: 8px; }
 .cta__copy .lead { margin: 0; }
-.cta__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.cta__actions { display: grid; gap: 10px; justify-items: stretch; }
+.cta__actions .button { justify-content: center; }
 
 @media (max-width: 900px) {
     .cta { grid-template-columns: minmax(0, 1fr); }

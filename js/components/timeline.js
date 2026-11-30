@@ -16,7 +16,7 @@ export default function createTimeline( entries ) {
     const items = entries.map( entry => {
         const heading = createElement( 'div', { class: 'timeline__head' },
             createElement( 'h3', null, entry.title ),
-            entry.tag && createElement( 'span', { class: 'tag' }, entry.tag )
+            entry.tag && createElement( 'span', { class: [ 'tag', entry.status && `tag--${ entry.status }` ] }, entry.tag )
         );
 
         const hasDetails = entry.date || entry.place;

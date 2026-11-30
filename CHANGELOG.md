@@ -23,6 +23,9 @@ rewritten so a person can read it. 3.0 stays in the `v3.0` branch.
   certifications.
 - **Contact page**: email with a copy button, profiles, CVs, what I am open to, strengths and soft
   skills.
+- **Live GitHub data**: stars, forks, language, last update and commits read from GitHub by the
+  visitor's browser (one call for every repository, one per project, kept an hour), with a saved
+  snapshot when GitHub cannot be reached.
 - **English** next to Spanish, with a language menu; each project's article is downloaded only on
   its page.
 - **Picture viewer** and native dialogs; drawn covers for projects without pictures.

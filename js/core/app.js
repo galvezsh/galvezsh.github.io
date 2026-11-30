@@ -7,6 +7,7 @@ import { revealOnScroll } from './reveal.js';
 import { createToaster } from '../components/toast.js';
 import { themes, defaultThemeId } from '../data/themes.js';
 import { site } from '../data/site.js';
+import { CACHE_KEY as GITHUB_CACHE_KEY } from '../services/github.js';
 
 /**
  * The engine: it keeps the visitor's choices (language, mode, theme), draws the page and keeps it
@@ -163,10 +164,11 @@ export default class App {
              */
             addCleanup: cleanupFunction => this.cleanupFunctions.push( cleanupFunction ),
 
-            /** Forgets the saved choices and reloads the page as on a first visit. */
+            /** Forgets the saved choices and GitHub data, and reloads the page as on a first visit. */
             resetPreferences: () => {
                 try {
                     localStorage.removeItem( site.storageKey );
+                    localStorage.removeItem( GITHUB_CACHE_KEY );
                 } catch {
                     // Storage is blocked: nothing was saved.
                 }

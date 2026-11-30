@@ -35,11 +35,11 @@ export default {
         source: "Website's code",
         social: "Social media",
         by: "© {year} {author} · {handle}",
-        prefs: "This website only keeps your language and mode, in your browser.",
+        prefs: "This website only keeps your language, your mode and, for an hour, the GitHub data, in your browser.",
         reset: {
             button: "Reset",
             title: "Reset preferences",
-            text: "The language and mode saved in this browser will be deleted and the website will reload as on your first visit.",
+            text: "The language, the mode and the GitHub data saved in this browser will be deleted, and the website will reload as on your first visit.",
             confirm: "Reset"
         },
         version: "Version {version} · handmade, no dependencies"
@@ -149,7 +149,7 @@ export default {
                     date: "January 2026 - Present",
                     summary: "Java backend with Spring Boot and Quarkus, and gRPC between services, following SOLID, DRY and Clean Code.",
                     details: [
-                        "Developing multiplatform applications using Java in environments such as Spring Boot, Quarkus and technologies such as qRPC for asynchronous communications using good development practices such as SOLID, DRY and CleanCode principles, among others."
+                        "Developing multiplatform applications using Java in environments such as Spring Boot, Quarkus and technologies such as gRPC for asynchronous communications using good development practices such as SOLID, DRY and CleanCode principles, among others."
                     ]
                 },
                 e5: {

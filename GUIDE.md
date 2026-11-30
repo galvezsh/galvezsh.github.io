@@ -89,6 +89,7 @@ js/
   components/                         Reusable pieces: header, cards, icons…
   sections/                           Pieces of pages: introduction, experience, filters…
   pages/                              The pages: which sections they have and in what order
+  services/                           Talking to other sites: the live GitHub data (section 9)
   data/                               The data: profile, projects, stack, experience…
   locales/es/, locales/en/            The texts of each language
 assets/                               Font, photo, PDFs, stack logos, project pictures
@@ -399,7 +400,7 @@ Both are joined by the **id**: the project `omve` looks for its texts in `projec
 | `stack.js` | The stack's groups and their technologies with logos |
 | `catalog.js` | The categories, statuses and technologies projects can use (and the filters show) |
 | `projects/*.js` | One file per project; `index.js` gathers and orders them |
-| `github.js` | Stars, forks, commits… of each repository (sample data for now) |
+| `github.js` | A snapshot of each repository's GitHub numbers, shown until the live data arrives (section 9) |
 | `themes.js` | The colour palette |
 
 ---
@@ -514,7 +515,8 @@ Private repositories only show "Private".
   exceptions are the projects' GitHub numbers (the browser asks `api.github.com`, so GitHub sees the
   visitor's address, as with any link to GitHub) and the YouTube video in the home server guide,
   loaded from `youtube-nocookie.com` (it sets no cookies until it is played).
-- **No cookies**: the preferences are in the browser's `localStorage` and never leave it.
+- **No cookies**: the preferences (and, for an hour, the GitHub numbers) are in the browser's
+  `localStorage` and never leave it. The footer's *Reset* button deletes both.
 - **Only what is needed is downloaded**: the texts of one language, the articles only on their page
   and the pictures when they are about to enter the screen (`loading="lazy"`).
 - **Approximate weights** (uncompressed): all the JavaScript, about 180 KB in 51 files; the CSS,

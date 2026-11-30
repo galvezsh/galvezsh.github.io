@@ -35,11 +35,11 @@ export default {
         source: "Código de la web",
         social: "Redes sociales",
         by: "© {year} {author} · {handle}",
-        prefs: "Esta web solo guarda tu idioma y tu modo, en tu navegador.",
+        prefs: "Esta web solo guarda en tu navegador tu idioma, tu modo y, durante una hora, los datos de GitHub.",
         reset: {
             button: "Restablecer",
             title: "Restablecer preferencias",
-            text: "Se borrarán el idioma y el modo guardados en este navegador y la web se recargará como en tu primera visita.",
+            text: "Se borrarán el idioma, el modo y los datos de GitHub guardados en este navegador, y la web se recargará como en tu primera visita.",
             confirm: "Restablecer"
         },
         version: "Versión {version} · hecha a mano, sin dependencias"
@@ -149,7 +149,7 @@ export default {
                     date: "Enero 2026 - Actualidad",
                     summary: "Backend en Java con Spring Boot y Quarkus, y gRPC para la comunicación entre servicios, con principios SOLID, DRY y Clean Code.",
                     details: [
-                        "Desarrollador de aplicaciones multiplataforma utilizando Java en entornos como Spring Boot, Quarkus y tecnologías como qRPC para comunicaciones asíncronas usando buenas practicas de desarrollo como los principios SOLID, DRY y CleanCode, entre otros."
+                        "Desarrollador de aplicaciones multiplataforma utilizando Java en entornos como Spring Boot, Quarkus y tecnologías como gRPC para comunicaciones asíncronas usando buenas practicas de desarrollo como los principios SOLID, DRY y CleanCode, entre otros."
                     ]
                 },
                 e5: {

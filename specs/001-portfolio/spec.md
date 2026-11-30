@@ -1,11 +1,11 @@
 # Portfolio (Digital Void 4.0)
-Status: approved (2026-11-30, the author: "puedes comenzar"; details are tuned as we go)
+Status: built (2026-11-30) on branch `v4.0`; waiting for the author to publish it
 
 ## Goal
 A new version of the author's personal website (galvezsh.github.io, DigitalVoid): a presentation
-of who the author is plus a growing list of projects, mostly published on GitHub. The look of Kinobu Web
-(header, footer, cards, glow, timelines) with DigitalVoid's Void palette and its content. The
-engine stays DigitalVoid's / Kinobu Web's: plain HTML, CSS and ES modules, no dependencies.
+of who the author is plus a growing list of projects, mostly published on GitHub. A new, more modern
+look (header, footer, cards, glow, timelines) with DigitalVoid's Void palette and its content. The
+engine stays DigitalVoid's: plain HTML, CSS and ES modules, no dependencies.
 
 ## User stories
 - As a recruiter, I want to see at once who the author is, what they do, whether they are available and how
@@ -53,5 +53,4 @@ engine stays DigitalVoid's / Kinobu Web's: plain HTML, CSS and ES modules, no de
 - The final name and domain (digitalvoid.es expires soon): the name lives in `js/data/site.js`.
 
 ## Open questions
-- Final name and domain.
-- Real screenshots for Kinobu and Kinobu Web (covers are drawn until then).
+- Final name and domain (digitalvoid.es expires soon).

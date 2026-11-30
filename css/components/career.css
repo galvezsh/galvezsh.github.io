@@ -64,11 +64,3 @@
 .certs__name { color: var(--title); font-weight: 600; line-height: 1.35; }
 .certs__meta { color: var(--secondary); font-size: 0.86rem; }
 
-/* Contact */
-.cta__copy .eyebrow { margin-bottom: 8px; }
-.cta__links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 16px; }
-.cta__links a { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-weight: 500; }
-.cta__links a:hover { color: var(--accent); }
-.cta__actions { display: grid; gap: 10px; justify-items: stretch; }
-.cta__actions .button { justify-content: center; }
-.cta__label { margin: 8px 0 0; color: var(--muted); font-size: 0.85rem; text-align: center; }
