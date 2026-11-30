@@ -319,6 +319,22 @@ export default {
                     "Una pequeña API REST para gestionar recordatorios: crearlos, consultarlos, modificarlos, cambiar su estado y borrarlos.",
                     "La hice como **reto y demostración**: un amigo estaba trabajando en este mismo proyecto para aprender, y yo lo desarrollé por mi cuenta para enseñarle una forma de hacerlo y aplicar todo lo que sé en una aplicación de prueba: un backend en Java con **arquitectura hexagonal** y **Domain-Driven Design**, sobre Jakarta EE, MicroProfile y OpenLiberty."
                 ]
+            },
+            htw10: {
+                name: "HTW10",
+                tagline: "Convierte un Windows 10 Enterprise en un centro multimedia tipo Smart TV, que se maneja con un mando y se administra por SSH.",
+                summary: [
+                    "**HTW10** (*Home Theater Windows 10*) es un script de PowerShell que transforma un portátil viejo con Windows 10 Enterprise en un **HTPC**: un ordenador para la tele que arranca directamente en un menú de apps (YouTube, Plex, Twitch, navegador y VPN) y se maneja con un **mando Bluetooth**, sin ver nunca el escritorio de Windows.",
+                    "Instala las apps, genera el lanzador, quita lo que sobra (unos **120 servicios**, la telemetría y Defender) y deja el equipo listo para administrarlo por **SSH**. En un portátil antiguo de gama básica se queda en **49 procesos y menos de 1 GB de RAM en uso**."
+                ]
+            },
+            clean11: {
+                name: "Clean11",
+                tagline: "Limpia y ajusta Windows 11 LTSC por bloques: telemetría, IA, Edge, servicios del fabricante y restos. Antes de tocar nada, simula.",
+                summary: [
+                    "**Clean11** es un script de PowerShell que deja un Windows 11 IoT Enterprise LTSC 2024 **solo con lo necesario**: quita la telemetría, Recall, Copilot y los modelos de IA locales, Edge y WebView2, los servicios de HP e Intel y las apps que no se usan, y ajusta el aspecto de Windows.",
+                    "Funciona por **bloques** que se pueden elegir, **solo simula** hasta que se le pide aplicar y guarda el estado anterior para **deshacerlo**. En mi portátil de trabajo bajó de **229 a 131 procesos** y de **9,4 a 6,8 GB de RAM** en uso."
+                ]
             }
         }
     },

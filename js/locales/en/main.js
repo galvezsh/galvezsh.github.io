@@ -319,6 +319,22 @@ export default {
                     "A small REST API to manage reminders: create them, read them, change them, change their status and delete them.",
                     "I made it as a **challenge and a demonstration**: a friend was working on this same project to learn, and I built it on my own to show him a way to do it and to put everything I know into a test application: a Java backend with **hexagonal architecture** and **Domain-Driven Design**, on Jakarta EE, MicroProfile and OpenLiberty."
                 ]
+            },
+            htw10: {
+                name: "HTW10",
+                tagline: "Turns Windows 10 Enterprise into a Smart TV style media centre, driven with a remote and managed over SSH.",
+                summary: [
+                    "**HTW10** (*Home Theater Windows 10*) is a PowerShell script that turns an old laptop running Windows 10 Enterprise into an **HTPC**: a computer for the TV that starts straight into a menu of apps (YouTube, Plex, Twitch, a browser and a VPN) and is driven with a **Bluetooth remote**, never showing the Windows desktop.",
+                    "It installs the apps, writes the launcher, removes what is not needed (about **120 services**, telemetry and Defender) and leaves the machine ready to be managed over **SSH**. On an old entry-level laptop it runs **49 processes and under 1 GB of RAM in use**."
+                ]
+            },
+            clean11: {
+                name: "Clean11",
+                tagline: "Cleans and tunes Windows 11 LTSC block by block: telemetry, AI, Edge, the manufacturer's services and leftovers. It simulates before touching anything.",
+                summary: [
+                    "**Clean11** is a PowerShell script that leaves Windows 11 IoT Enterprise LTSC 2024 with **only what is needed**: it removes telemetry, Recall, Copilot and the local AI models, Edge and WebView2, HP and Intel services and unused apps, and tunes the Windows look and feel.",
+                    "It works in **blocks** that can be picked, **only simulates** until told to apply, and saves the previous state so it can be **undone**. On my work laptop it went from **229 to 131 processes** and from **9.4 to 6.8 GB of RAM** in use."
+                ]
             }
         }
     },

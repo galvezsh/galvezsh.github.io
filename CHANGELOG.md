@@ -13,8 +13,8 @@ rewritten so a person can read it. 3.0 stays in the `v3.0` branch.
 - **Projects**: a page with every project, a search box and filters by category, technology and
   status, kept in the address so a filtered list can be shared. Each project has its own page:
   summary, GitHub data, technologies, pictures, its article and, for this website, the version
-  history. Projects: Kinobu, OMVE, Digital Void, the home server guide, Rick and Morty DB and
-  Notifier.
+  history. Projects: Kinobu, OMVE, Digital Void, the home server guide, Rick and Morty DB,
+  Notifier, HTW10 and Clean11.
 - **Kinobu's page is Kinobu's website**: why it exists, its name, its origin, what you get, its
   apps, installation, its releases and Orkestr OS's, and a section to try Kinobu's eight themes on
   the drawn desktop (only that section changes colour).

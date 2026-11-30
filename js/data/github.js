@@ -16,6 +16,8 @@ export const github = {
         'galvezsh/Kinobu': { stars: 1, forks: 0, language: 'Python', pushedAt: '2026-11-26', commits: 12 },
         'galvezsh/OMVE': { stars: 1, forks: 0, language: 'Shell', pushedAt: '2026-11-30', commits: 63 },
         'galvezsh/RickAndMortyDB': { stars: 0, forks: 0, language: 'Kotlin', pushedAt: '2025-07-03', commits: 17 },
-        'galvezsh/Notifier': { stars: 0, forks: 0, language: 'Java', pushedAt: '2025-11-28', commits: 6 }
+        'galvezsh/Notifier': { stars: 0, forks: 0, language: 'Java', pushedAt: '2025-11-28', commits: 6 },
+        'galvezsh/HTW10': { stars: 0, forks: 0, language: 'PowerShell', pushedAt: '2026-11-30', commits: 1 },
+        'galvezsh/Clean11': { stars: 0, forks: 0, language: 'PowerShell', pushedAt: '2026-11-30', commits: 1 }
     }
 };
